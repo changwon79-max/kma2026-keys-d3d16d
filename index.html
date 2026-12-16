@@ -14,6 +14,7 @@ button{padding:10px 14px;font-size:16px}</style></head><body>
 <button id="tab-notice" class="on" onclick="show('notice')">공지</button>
 <button id="tab-program" onclick="show('program')">프로그램</button>
 <button id="tab-youth" onclick="show('youth')">청소년</button>
+<button id="tab-hotel" onclick="show('hotel')">호텔</button>
 </nav>
 <section id="sec-notice">
 <div style="display:flex;gap:8px;margin:8px 0;align-items:center">
@@ -26,9 +27,10 @@ button{padding:10px 14px;font-size:16px}</style></head><body>
 </section>
 <section id="sec-program" style="display:none"><h2>12월 17일 (목)</h2><table><tr><td style='white-space:nowrap'><b>09:00</b></td><td>등록</td></tr><tr><td style='white-space:nowrap'><b>10:30</b></td><td>개회예배</td></tr><tr><td style='white-space:nowrap'><b>11:30</b></td><td>환영사 · 오리엔테이션</td></tr><tr><td style='white-space:nowrap'><b>12:00</b></td><td>점심 (가족) + 입실</td></tr><tr><td style='white-space:nowrap'><b>13:30</b></td><td>웃음치료 1</td></tr><tr><td style='white-space:nowrap'><b>15:00</b></td><td>티타임</td></tr><tr><td style='white-space:nowrap'><b>15:30</b></td><td>대사관 특강 (박성준 영사)</td></tr><tr><td style='white-space:nowrap'><b>17:00</b></td><td>AI 특강 1</td></tr><tr><td style='white-space:nowrap'><b>18:30</b></td><td>저녁 (지역)</td></tr><tr><td style='white-space:nowrap'><b>20:00</b></td><td>저녁집회 1</td></tr><tr><td style='white-space:nowrap'><b>22:00</b></td><td>친교의 밤</td></tr></table><h2>12월 18일 (금)</h2><table><tr><td style='white-space:nowrap'><b>07:30</b></td><td>아침</td></tr><tr><td style='white-space:nowrap'><b>08:30</b></td><td>선교사소개 1</td></tr><tr><td style='white-space:nowrap'><b>09:00</b></td><td>AI 특강 2</td></tr><tr><td style='white-space:nowrap'><b>10:30</b></td><td>휴식</td></tr><tr><td style='white-space:nowrap'><b>11:00</b></td><td>웃음치료 2</td></tr><tr><td style='white-space:nowrap'><b>12:30</b></td><td>점심 (연령)</td></tr><tr><td style='white-space:nowrap'><b>14:30</b></td><td>자유시간</td></tr><tr><td style='white-space:nowrap'><b>18:00</b></td><td>저녁 (사역)</td></tr><tr><td style='white-space:nowrap'><b>19:30</b></td><td>저녁집회 2</td></tr><tr><td style='white-space:nowrap'><b>22:00</b></td><td>친교의 밤</td></tr></table><h2>12월 19일 (토)</h2><table><tr><td style='white-space:nowrap'><b>07:30</b></td><td>아침</td></tr><tr><td style='white-space:nowrap'><b>08:30</b></td><td>선교사소개 2</td></tr><tr><td style='white-space:nowrap'><b>09:00</b></td><td>총회</td></tr><tr><td style='white-space:nowrap'><b>10:30</b></td><td>티타임 + 체크아웃</td></tr><tr><td style='white-space:nowrap'><b>11:00</b></td><td>폐회예배</td></tr><tr><td style='white-space:nowrap'><b>12:30</b></td><td>점심 (자유)</td></tr></table></section>
 <section id="sec-youth" style="display:none"><h2>청소년 방배정</h2><table><tr><td style='white-space:nowrap'><b>청소년1</b></td><td>정서희, 김단비, 허유진</td></tr><tr><td style='white-space:nowrap'><b>청소년2</b></td><td>이예림, 박주은, 배다혜</td></tr><tr><td style='white-space:nowrap'><b>청소년3</b></td><td>김진강, 박요엘, 여은목</td></tr><tr><td style='white-space:nowrap'><b>청소년4</b></td><td>홍이준, 홍이음, 홍이완</td></tr><tr><td style='white-space:nowrap'><b>청소년5</b></td><td>정재하, 정루하, 이예준</td></tr><tr><td style='white-space:nowrap'><b>청소년6</b></td><td>박성환, 박성준, 김시온</td></tr></table></section>
+<section id="sec-hotel" style="display:none"><h2>호텔 안내도</h2><img src="layout.jpg" alt="Speke Resort 배치도" style="width:100%;height:auto"></section>
 <script>
 function show(k){
-  ['notice','program','youth'].forEach(function(x){
+  ['notice','program','youth','hotel'].forEach(function(x){
     document.getElementById('sec-'+x).style.display=x===k?'block':'none';
     document.getElementById('tab-'+x).className=x===k?'on':'';
   });
