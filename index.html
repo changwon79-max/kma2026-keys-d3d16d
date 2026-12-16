@@ -6,12 +6,12 @@
 input{width:100%;padding:10px;font-size:16px;margin:8px 0 14px;box-sizing:border-box}
 button{padding:10px 22px;font-size:16px}</style></head><body>
 <div id="gate"><h1>2026 한선협수련회 방별 키 수령자</h1>
-<p>비밀번호를 입력하세요.</p>
+<p>비밀번호를 입력하세요. 위에 보이는 숫자입니다.</p>
 <input id="pw" type="password" placeholder="비밀번호" onkeydown="if(event.key==='Enter')unlock()">
 <button onclick="unlock()">열기</button><p id="err" style="color:#c00"></p></div>
 <div id="content"></div>
 <script>
-const SALT="/hmeWbfBxYbvMHwR81NgHg==",IV="yYC3zgzKcoyBQjG/",CT="9s5oYLzgTTVtEGqn19fhPX67paKHdIpW73KxEGLFfoTYIiuvBdPp83PnTdGrP2kBLSqlkaWGaVdIgtyq4Gjo0GXidUEPhiSBod9vmr+3Ec9/K/hIwCVQKpnTH1rL2YSDce170sL6YuQUtThV2tKDTVCrpHL8MDM89W1TF/rQbs1OZl+dwjPpUywPY0CW/FnwASssgMDx5TlwUqBnX18E26AyaKaXcyPwAWF+P/CU4J93Unb7A6kyIfDCGWJJ/H8c9VJsa2lZ/w+rWLH6QtwMJpV1gIaKuIzyVku87BZeZNKfj5Dmh+yK89ZeqPRXk1GUCc1fAXeEE/Wsx/pisMIS81i6WgQa0Wl5Do0+wKwpb1bdRNI27z0dcyaThxuHEXs55vUfRYzdeczb5cX8LdXgD6ndu/YLzCpSFII9ypjAzix7zAdN1e8rRVIUA9Fzr9P8jp6PGj5Gh4n+VfqhVf1U43ZgRRj6vDUCIzBcCzTx9eYVLrM6bseFVIZsE7c0nfbXgMjLsCPDJeXv1uaIft5F9/9mgT6nEilJQhkQQ2WJ5/DNC+YMQIKyCYbwngFwZEAp05nHLKBy0xLFeVXoD5Jr6QSIfowdBbwHM9zh5V0LJZVZ8wzefp4fpbLB0ySG4dRrZkQEkN/BPh35aKQALXAFsyjRflw9TdtUNAXyi0oo/Fk0PkrGXUqntvG2";
+const SALT="ZLu7tfsveXVgnZc/U8LZHg==",IV="e1sPh2eyHT7pVS9k",CT="v6k92QNKkZhl7mGnCg4rgiPu+xT00fUUsUtik4e239oxVUWmY5rNAo+PsoxrogK/QRbG9MWaWWUn2M8ZgHcRYchWfww4vCtuTj9zXSIzVATSz8H1GWmS7A+7cdB60KoUQrslg70NsXthXo9nQUM/dawkA3uC3tl6Xlznn1BFh+o09vPwOlQ1z30pBzapk7t9GbMOijNcwEFkljF/hQG2Uo5KiOHKI+oJx7SZdq7M7aoEluM05jqUM9gGl/KDsSdUl5Fz6zowN1VWvKWOp/Y8jAI4hIOS1rastSDIPN8RAFMbkDq+UHVRLlkaJW+AE0RqFYxCdbKSsm8OBtA/tUmKLGJMp9I7wf2+i9gNyFYOezYNlkg89HCgratT2loxIX2z52Y/SrfNDTEX0fp0Zu5zNNuXmDp5Ox5qcMsDjcnSt58aTeoY4ttyqkmRWv2vRDWI09uglMANnrdrZiqoB1uAK93ZTb0UYS3YlMlBC/wI7VE/yrILib/653gmHGk1UKak8IDmIMjWYLeuRHIJHOYnX31+Gt5eUWlsdCGAyZIpCzXQvq2EcwM9yTcbYwFHiHRYPU0WA1kGdBXWRw0Ey3q8T7Wt+eoPCLnoquYDdyLz+nX968rG5831BVKjstIM+EbdyHoXPFQ+Ceco9jYFJGSrzy+lKnfKronKS9RWPVjCGluYWA5LhU1XJLSv";
 const dec=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function unlock(){
   try{
