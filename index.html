@@ -77,8 +77,18 @@ textarea{resize:vertical;min-height:48px}
 .btn:active{transform:scale(.98)}
 .msg{font-size:14px;color:var(--teal);min-height:1em}
 .post{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:13px 15px;margin-bottom:10px;border-left:4px solid var(--teal)}
-.post b{font-size:14.5px;color:var(--lake)}
-.post div{white-space:pre-wrap;margin-top:3px;font-size:15.5px}
+.post b{font-size:14.5px;color:var(--lake);padding-right:26px}
+.post{position:relative}
+.post .txt{white-space:pre-wrap;margin-top:3px;font-size:15.5px;padding-right:18px}
+.post .del{position:absolute;top:6px;right:6px;width:28px;height:28px;display:grid;place-items:center;font:inherit;font-size:15px;line-height:1;color:#a8a29a;background:transparent;border:0;padding:0;cursor:pointer;border-radius:50%}
+.post .del:active{background:#f0ece3}
+.post .delbox{display:none;gap:6px;margin-top:10px}
+.post .delbox.open{display:flex}
+.post .delbox input{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfaf7;outline:none}
+.post .delbox input:focus{border-color:#c0392b}
+.post .delbox button{white-space:nowrap;flex:0 0 auto;font:inherit;font-size:14px;font-weight:700;border:0;border-radius:10px;padding:0 14px;cursor:pointer;background:#c0392b;color:#fff}
+.post .delbox button.cancel{background:#e8e3d8;color:var(--ink)}
+.post .delmsg{font-size:13px;color:#c0392b;margin-top:4px}
 
 /* Program */
 .days{display:flex;gap:8px;margin-bottom:14px}
@@ -384,10 +394,36 @@ function filterPlaces(){
 /* ---------- Notice board ---------- */
 async function loadAds(){
   try{const ads=await (await fetch("https://keys-api.team.ug/ads")).json();
-  document.getElementById('adlist').innerHTML=ads.length?ads.map(a=>
-    '<div class="post"><b>'+esc(a.name)+'</b><div>'+esc(a.text)+'</div></div>').join('')
+  ADS=ads;
+  document.getElementById('adlist').innerHTML=ads.length?ads.map((a,i)=>
+    '<div class="post" id="post'+i+'"><b>'+esc(a.name)+'</b><div class="txt">'+esc(a.text)+'</div>'
+    +'<button class="del" onclick="askDel('+i+')" aria-label="삭제">✕</button>'
+    +'<div class="delbox"><input type="password" inputmode="numeric" placeholder="삭제 암호" onkeydown="if(event.key===\'Enter\')doDel('+i+')">'
+    +'<button onclick="doDel('+i+')">삭제</button><button class="cancel" onclick="askDel('+i+',true)">취소</button></div>'
+    +'<div class="delmsg"></div></div>').join('')
     :'<p class="muted" style="text-align:center">아직 글이 없습니다. 첫 소식을 남겨주세요!</p>';
   }catch(e){}
+}
+let ADS=[];
+function askDel(i,close){
+  const box=document.querySelector('#post'+i+' .delbox');
+  box.classList.toggle('open',!close);
+  document.querySelector('#post'+i+' .delmsg').textContent='';
+  if(!close) box.querySelector('input').focus();
+}
+// 암호 확인은 서버가 해요 (암호를 페이지에 넣으면 누구나 소스에서 볼 수 있어서)
+async function doDel(i){
+  const a=ADS[i], el=document.getElementById('post'+i);
+  const pw=el.querySelector('.delbox input').value.trim(), msg=el.querySelector('.delmsg');
+  if(!pw){msg.textContent='암호를 넣어주세요.';return;}
+  msg.textContent='삭제 중...';
+  try{
+    const key=(a.id!==undefined&&a.id!==null)?a.id:i;
+    const r=await fetch("https://keys-api.team.ug/ads/"+encodeURIComponent(key),{method:'DELETE',
+      headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw,name:a.name,text:a.text})});
+    if(r.ok){loadAds();}
+    else msg.textContent=(r.status===401||r.status===403)?'암호가 틀렸어요.':'삭제하지 못했어요.';
+  }catch(e){msg.textContent='삭제하지 못했어요.';}
 }
 async function postAd(){
   const name=document.getElementById('adname').value.trim(), text=document.getElementById('adtext').value.trim();
