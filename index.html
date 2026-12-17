@@ -369,17 +369,18 @@ footer b{color:var(--lake)}
 
 <section id="sec-embassy" style="display:none">
   <h2>대사관 건의사항</h2>
-  <p>대사관 특강(박성준 영사) 관련 건의사항을 남겨주세요. 익명으로 남길 수도 있습니다.</p>
-  <div class="card">
-    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-      <input id="e-name" placeholder="이름" maxlength="30" style="flex:1;min-width:120px">
-      <label style="white-space:nowrap"><input type="checkbox" id="e-anon" onchange="eAnon()"> 익명</label>
+  <div class="card pad">
+    <div class="form">
+      <div class="row">
+        <input type="text" id="e-name" maxlength="30" placeholder="이름" style="flex:0 0 32%">
+        <label style="white-space:nowrap;align-self:center"><input type="checkbox" id="e-anon" onchange="eAnon()"> 익명</label>
+      </div>
+      <textarea id="e-text" maxlength="1000" rows="3" placeholder="대사관에 건의하고 싶은 내용을 적어주세요"></textarea>
+      <button class="btn" onclick="ePost()">올리기</button>
+      <span id="e-msg" class="msg"></span>
     </div>
-    <textarea id="e-text" placeholder="건의사항을 적어주세요" maxlength="1000" rows="4" style="width:100%;margin-top:8px"></textarea>
-    <button onclick="ePost()" style="margin-top:8px">등록</button>
-    <span id="e-msg"></span>
   </div>
-  <div id="e-list"></div>
+  <div id="e-list" style="margin-top:14px"></div>
 </section>
 </main>
 
@@ -823,15 +824,30 @@ function showSub(k){
 showSub('rooms');
 
 
+
 const EMBASSY_API="https://keys-api.team.ug/embassy";
+let EITEMS=[];
 function eAnon(){const a=document.getElementById('e-anon').checked;
   const n=document.getElementById('e-name');n.disabled=a;if(a)n.value='';}
 async function eLoad(){
   try{const items=await (await fetch(EMBASSY_API)).json();
-    document.getElementById('e-list').innerHTML=items.map(a=>
-      '<div class="card"><b>'+esc(a.name)+'</b> <button style="float:right" onclick="eDel(\''+a.id+'\')">✕</button><p>'+esc(a.text)+'</p></div>').join('')
-      || '<p>아직 건의사항이 없습니다.</p>';
+    EITEMS=items;
+    document.getElementById('e-list').innerHTML=items.length?items.map((a,i)=>
+      '<div class="post" id="epost'+i+'"><b>'+esc(a.name)+'</b>'
+      +(a.at?'<span class="pwhen">'+adWhen({at:a.at})+'</span>':'')
+      +'<div class="txt">'+esc(a.text)+'</div>'
+      +'<button class="del" onclick="eAskDel('+i+')" aria-label="삭제">✕</button>'
+      +'<div class="delbox"><input type="password" inputmode="numeric" placeholder="삭제 암호" onkeydown="if(event.key===\'Enter\')eDel('+i+')">'
+      +'<button onclick="eDel('+i+')">삭제</button><button class="cancel" onclick="eAskDel('+i+',true)">취소</button></div>'
+      +'<div class="delmsg"></div></div>').join('')
+      :'<p class="muted" style="text-align:center">아직 건의사항이 없습니다. 첫 건의를 남겨주세요!</p>';
   }catch(e){}
+}
+function eAskDel(i,close){
+  const box=document.querySelector('#epost'+i+' .delbox');
+  box.classList.toggle('open',!close);
+  document.querySelector('#epost'+i+' .delmsg').textContent='';
+  if(!close) box.querySelector('input').focus();
 }
 async function ePost(){
   const anon=document.getElementById('e-anon').checked;
@@ -842,14 +858,16 @@ async function ePost(){
   if(!text){msg.textContent='건의사항을 적어주세요.';return;}
   const r=await fetch(EMBASSY_API,{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({name,anon,text})});
-  if(r.ok){document.getElementById('e-text').value='';msg.textContent='등록됐습니다.';eLoad();}
-  else msg.textContent='등록에 실패했습니다.';
+  if(r.ok){document.getElementById('e-text').value='';msg.textContent='올라갔습니다.';eLoad();}
+  else msg.textContent='올리기에 실패했습니다.';
 }
-async function eDel(id){
-  const pw=prompt('삭제 암호');if(!pw)return;
-  const r=await fetch(EMBASSY_API+'/'+encodeURIComponent(id),{method:'DELETE',
+async function eDel(i){
+  const a=EITEMS[i], el=document.getElementById('epost'+i);
+  const pw=el.querySelector('.delbox input').value.trim(), msg=el.querySelector('.delmsg');
+  if(!pw){msg.textContent='암호를 넣어주세요.';return;}
+  const r=await fetch(EMBASSY_API+'/'+encodeURIComponent(a.id),{method:'DELETE',
     headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw})});
-  if(r.ok)eLoad();else alert('삭제할 수 없습니다.');
+  if(r.ok)eLoad();else msg.textContent='삭제할 수 없습니다.';
 }
 
 initProgram();
