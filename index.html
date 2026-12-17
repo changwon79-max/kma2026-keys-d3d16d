@@ -293,7 +293,7 @@ footer b{color:var(--lake)}
     <button class="nav prev" onclick="stepPV(-1)" aria-label="이전">‹</button>
     <button class="nav next" onclick="stepPV(1)" aria-label="다음">›</button>
   </div>
-  <div class="foot"><div><a class="dl" id="pvdl" target="_blank" rel="noopener">⬇ 원본 다운로드</a><div class="hint">좌우로 밀어서 넘겨보세요</div></div></div>
+  <div class="foot"><div><button class="dl" id="pvlike" onclick="toggleLike()" style="border:0;cursor:pointer;margin-right:8px">🤍 <span id="pvlikecnt">0</span></button><a class="dl" id="pvdl" target="_blank" rel="noopener">⬇ 원본 다운로드</a><div class="hint">좌우로 밀어서 넘겨보세요</div></div></div>
 </div>
 <div id="lb" onclick="if(event.target.id==='lb')unzoom()"><button onclick="unzoom()" aria-label="닫기">✕</button><img src="map.jpg" alt="확대 지도"></div>
 
@@ -453,6 +453,7 @@ function showPV(){
   big.src=thumb(id,pvW());               // 화면 크기에 맞는 선명한 미리보기
   document.getElementById('pvdl').href=original(id);
   document.getElementById('pvcnt').textContent=(pvi+1)+' / '+PHOTOS.length;
+  paintLike();
   const one=PHOTOS.length<2;
   document.querySelectorAll('#pv .nav').forEach(b=>b.style.display=one?'none':'');
   [1,-1].forEach(d=>{ if(PHOTOS.length>1){ new Image().src=thumb(PHOTOS[(pvi+d+PHOTOS.length)%PHOTOS.length],pvW()); } });
@@ -473,6 +474,39 @@ document.addEventListener('keydown',e=>{
     else if(dy>90&&Math.abs(dy)>Math.abs(dx))closePV();
   },{passive:true});
 })();
+
+
+/* ---------- Likes ---------- */
+const LIKE_API = "https://keys-api.team.ug/likes";
+let LIKES = {};
+let myLikes = {};
+try{ myLikes = JSON.parse(localStorage.getItem('kmaLikes') || '{}'); }catch(e){}
+async function loadLikes(){
+  try{ LIKES = await (await fetch(LIKE_API)).json(); }catch(e){}
+  paintLike();
+}
+function paintLike(){
+  const id = PHOTOS[pvi];
+  const btn = document.getElementById('pvlike');
+  if(!btn || !id) return;
+  btn.firstChild.textContent = myLikes[id] ? '❤️ ' : '🤍 ';
+  document.getElementById('pvlikecnt').textContent = LIKES[id] || 0;
+}
+async function toggleLike(){
+  const id = PHOTOS[pvi];
+  if(!id) return;
+  const delta = myLikes[id] ? -1 : 1;
+  myLikes[id] = delta === 1;
+  if(!myLikes[id]) delete myLikes[id];
+  try{ localStorage.setItem('kmaLikes', JSON.stringify(myLikes)); }catch(e){}
+  LIKES[id] = Math.max(0, (LIKES[id] || 0) + delta);
+  paintLike();
+  try{
+    const out = await (await fetch(LIKE_API, {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({id, delta})})).json();
+    if(out.ok){ LIKES[id] = out.count; paintLike(); }
+  }catch(e){}
+}
 
 initProgram();
 filterPlaces();
