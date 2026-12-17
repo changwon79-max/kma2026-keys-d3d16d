@@ -1,79 +1,354 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>2026 한선협수련회</title>
-<style>body{font-family:system-ui,sans-serif;margin:16px;color:#222}h1{font-size:20px;margin-bottom:2px}h2{font-size:17px;margin:20px 0 8px}
-table{border-collapse:collapse;width:100%;font-size:15px}td{border:1px solid #ddd;padding:7px;text-align:left}
-nav{display:flex;gap:8px;margin:14px 0}nav button{flex:1;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:8px;background:#f5f5f5}
-nav button.on{background:#222;color:#fff}
-button{padding:10px 14px;font-size:16px}</style></head><body>
-<h1>2026 한선협수련회</h1>
-<p style="font-size:17px;margin:4px 0 2px"><b>승리하는 믿음</b></p>
-<p style="color:#666;margin:0">요한1서 5:4-5 · 12월 17일(목) – 19일(토) · Speke Resort Munyonyo</p>
-<nav>
+<meta name="theme-color" content="#0b2a3d">
+<title>2026 한선협수련회 · 승리하는 믿음</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --navy:#0b2a3d; --lake:#12506b; --teal:#1f8a8a; --gold:#d9a441; --gold2:#f3d27a;
+  --bg:#f4f1ea; --card:#fff; --ink:#1d2730; --muted:#6b7680; --line:#e7e2d8;
+  --r:16px; --shadow:0 6px 20px rgba(11,42,61,.08);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(120% 80% at 85% -10%, rgba(243,210,122,.35) 0%, transparent 55%),
+    linear-gradient(160deg,var(--navy) 0%,var(--lake) 55%,var(--teal) 100%);
+  padding:calc(28px + env(safe-area-inset-top)) 0 58px}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:46px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C 200 0 400 60 600 30 S 1000 0 1200 30 V60 H0Z' fill='%23f4f1ea'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.hero .sun{position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(243,210,122,.55),rgba(243,210,122,0) 70%)}
+.eyebrow{display:inline-block;font-size:12.5px;letter-spacing:.14em;font-weight:600;color:var(--gold2);
+  border:1px solid rgba(243,210,122,.5);border-radius:999px;padding:4px 11px;margin-bottom:14px}
+.hero h1{margin:0;font-size:34px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.hero h1 span{display:block;font-size:17px;font-weight:600;opacity:.85;letter-spacing:0;margin-bottom:6px}
+.verse{margin:14px 0 0;font-size:14.5px;opacity:.9;max-width:34em}
+.verse b{color:var(--gold2);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;padding:7px 12px;border-radius:999px;
+  background:rgba(255,255,255,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18)}
+.now{margin-top:16px;font-size:14px;background:rgba(0,0,0,.18);border-radius:12px;padding:10px 12px;display:none}
+.now b{color:var(--gold2)}
+
+/* Tabs */
+nav{position:sticky;top:0;z-index:10;background:rgba(244,241,234,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:2px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav button{flex:1 0 auto;font:inherit;font-size:15px;font-weight:600;color:var(--muted);background:transparent;
+  border:0;border-radius:999px;padding:9px 11px;cursor:pointer;white-space:nowrap;transition:.2s}
+nav button.on{background:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(11,42,61,.25)}
+
+main{padding:18px 0 48px}
+section{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:19px;margin:26px 0 12px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+h2:before{content:"";width:4px;height:18px;border-radius:2px;background:var(--gold)}
+h2:first-child{margin-top:4px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.pad{padding:16px}
+.muted{color:var(--muted)}
+
+/* Notice */
+.mapimg{cursor:zoom-in}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;padding:8px 0 8px 40px;font-size:15.5px}
+.steps li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:7px;width:28px;height:28px;border-radius:50%;
+  background:var(--navy);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.steps b{color:var(--lake)}
+.form{display:flex;flex-direction:column;gap:8px}
+.form .row{display:flex;gap:8px}
+input[type=text],textarea{font:inherit;font-size:16px;width:100%;min-width:0;padding:12px 14px;border:1px solid var(--line);
+  border-radius:12px;background:#fbfaf7;outline:none;transition:.15s}
+input[type=text]:focus,textarea:focus{border-color:var(--teal);background:#fff;box-shadow:0 0 0 3px rgba(31,138,138,.15)}
+textarea{resize:vertical;min-height:48px}
+.btn{font:inherit;font-size:16px;font-weight:700;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;
+  background:linear-gradient(135deg,var(--gold),#c48a2a);color:#fff;box-shadow:0 4px 12px rgba(196,138,42,.3);white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.msg{font-size:14px;color:var(--teal);min-height:1em}
+.post{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:13px 15px;margin-bottom:10px;border-left:4px solid var(--teal)}
+.post b{font-size:14.5px;color:var(--lake)}
+.post div{white-space:pre-wrap;margin-top:3px;font-size:15.5px}
+
+/* Program */
+.days{display:flex;gap:8px;margin-bottom:14px}
+.days button{flex:1;font:inherit;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 6px;cursor:pointer;
+  color:var(--ink);text-align:center;line-height:1.25}
+.days button small{display:block;font-size:12px;color:var(--muted)}
+.days button strong{font-size:17px}
+.days button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.days button.on small{color:var(--gold2)}
+.tl{position:relative;margin:0;padding:6px 0;list-style:none}
+.tl:before{content:"";position:absolute;left:68px;top:14px;bottom:14px;width:2px;background:var(--line)}
+.tl li{position:relative;display:flex;align-items:flex-start;gap:0;padding:9px 0}
+.tl time{flex:0 0 56px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--lake);font-size:15px;padding-top:9px}
+.tl .dot{position:absolute;left:63px;top:21px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+.tl .ev{margin-left:28px;flex:1;background:var(--card);border-radius:12px;padding:10px 13px;box-shadow:0 2px 8px rgba(11,42,61,.05);font-size:15.5px}
+.tl .ev .tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.t-worship .ev{border-left:4px solid var(--gold)}
+.t-worship .dot{border-color:var(--gold)}
+.t-meal .ev{background:#fbf7ee}
+.t-lecture .ev{border-left:4px solid var(--teal)}
+.tag.w{background:#fbefd6;color:#9a6a12}.tag.l{background:#dff1f0;color:#16706f}.tag.m{background:#efe9dc;color:#7a6a4a}
+.tl li.live .ev{outline:2px solid var(--gold);box-shadow:0 6px 18px rgba(217,164,65,.3)}
+.tl li.live .dot{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 5px rgba(217,164,65,.25)}
+.tl li.past{opacity:.5}
+
+/* Youth */
+.rooms{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.room{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:13px 14px}
+.room h3{margin:0 0 6px;font-size:13px;letter-spacing:.06em;color:var(--teal);font-weight:800}
+.room p{margin:0;font-size:15px;line-height:1.7}
+.yday{margin-bottom:12px}
+.yday h3{margin:0 0 8px;font-size:15px;color:var(--lake)}
+.yslot{display:flex;gap:12px;padding:12px 0;border-top:1px dashed var(--line)}
+.yslot:first-of-type{border-top:0}
+.yslot time{flex:0 0 92px;font-weight:700;color:var(--lake);font-size:14px;font-variant-numeric:tabular-nums}
+.yslot .what{font-size:15px}
+.yslot .what em{font-style:normal;color:var(--muted);font-size:13px}
+.yslot ul{margin:4px 0 0;padding-left:18px}
+
+/* Hotel */
+.search{margin:12px 0}
+.places{list-style:none;margin:0;padding:0}
+.places li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line)}
+.places li:first-child{border-top:0}
+.pin{flex:0 0 30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#b4232c;display:grid;place-items:center}
+.pin span{transform:rotate(45deg);color:#fff;font-weight:800;font-size:12.5px}
+.places .en{font-size:15px;font-weight:600}
+.places .ko{font-size:13px;color:var(--muted)}
+.places li.key{background:#fdf6e6}
+.places li.key .ko:after{content:" · 수련회 주요 장소";color:#9a6a12;font-weight:600}
+
+/* Photo */
+.upload{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;border:2px dashed #cfc7b6;border-radius:var(--r);
+  padding:22px 16px;background:#faf8f3}
+.upload label{font-weight:700;color:var(--lake);cursor:pointer}
+.upload input{font-size:15px;max-width:100%}
+#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin-top:16px}
+#gallery a{display:block;border-radius:10px;overflow:hidden;aspect-ratio:1;background:#e8e3d8}
+#gallery img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+#gallery a:active img{transform:scale(1.04)}
+.empty{color:var(--muted);text-align:center;padding:18px 0;grid-column:1/-1}
+
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 calc(28px + env(safe-area-inset-bottom))}
+footer b{color:var(--lake)}
+
+/* Lightbox */
+#lb{position:fixed;inset:0;background:rgba(5,15,22,.92);z-index:50;display:none;overflow:auto;-webkit-overflow-scrolling:touch}
+#lb img{max-width:none;width:200%;margin:auto}
+#lb button{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;font-size:22px;width:44px;height:44px;border-radius:50%;
+  border:0;background:rgba(255,255,255,.9);cursor:pointer}
+@media(min-width:640px){.hero h1{font-size:42px}.rooms{grid-template-columns:repeat(3,1fr)}#lb img{width:140%}}
+</style></head><body>
+
+<header class="hero">
+  <div class="sun"></div>
+  <div class="wrap">
+    <div class="eyebrow">2026 한선협 수련회</div>
+    <h1>승리하는 믿음</h1>
+    <p class="verse"><b>요한1서 5:4-5</b> · 무릇 하나님께로부터 난 자마다 세상을 이기느니라</p>
+    <div class="meta">
+      <span class="chip">📅 12월 17일(목) – 19일(토)</span>
+      <span class="chip">📍 Speke Resort Munyonyo</span>
+    </div>
+    <div class="now" id="now"></div>
+  </div>
+</header>
+
+<nav><div class="wrap">
 <button id="tab-notice" class="on" onclick="show('notice')">공지</button>
 <button id="tab-program" onclick="show('program')">프로그램</button>
 <button id="tab-youth" onclick="show('youth')">청소년</button>
 <button id="tab-hotel" onclick="show('hotel')">호텔 안내도</button>
 <button id="tab-photo" onclick="show('photo')">사진</button>
-</nav>
+</div></nav>
+
+<main class="wrap">
+
 <section id="sec-notice">
-<img src="map.jpg" alt="호텔 약도" style="width:100%;height:auto">
-<p style="font-size:16px;line-height:1.6">1번 메인 게이트를 지나, 12번 건물 뒷편 주차장에 주차하시고, 짐은 차에 두시고 9번 위치에 있는 컨퍼런스 장소로 오시면 됩니다.</p>
-<div style="display:flex;gap:8px;margin:8px 0;align-items:center">
-<input id="adname" maxlength="30" placeholder="이름" style="flex:0 0 22%;padding:10px;font-size:16px;box-sizing:border-box;min-width:0">
-<input id="adtext" maxlength="300" placeholder="내용" style="flex:1;padding:10px;font-size:16px;box-sizing:border-box;min-width:0">
-<button onclick="postAd()" style="flex:0 0 auto">올리기</button>
-</div>
-<span id="admsg" style="color:green"></span>
-<div id="adlist" style="margin-top:16px"></div>
+  <h2>오시는 길</h2>
+  <div class="card">
+    <img src="map.jpg" alt="호텔 약도" class="mapimg" onclick="zoom()">
+    <div class="pad">
+      <ol class="steps">
+        <li><b>1번 메인 게이트</b>를 지나</li>
+        <li><b>12번 건물 뒷편 주차장</b>에 주차하시고</li>
+        <li>짐은 차에 두시고 <b>9번 컨퍼런스 장소</b>로 오시면 됩니다.</li>
+      </ol>
+      <p class="muted" style="font-size:13px;margin:8px 0 0">지도를 누르면 크게 볼 수 있어요.</p>
+    </div>
+  </div>
+
+  <h2>알림판</h2>
+  <div class="card pad">
+    <div class="form">
+      <div class="row">
+        <input type="text" id="adname" maxlength="30" placeholder="이름" style="flex:0 0 32%">
+        <input type="text" id="adtext" maxlength="300" placeholder="나누고 싶은 소식을 적어주세요">
+      </div>
+      <button class="btn" onclick="postAd()">올리기</button>
+      <span id="admsg" class="msg"></span>
+    </div>
+  </div>
+  <div id="adlist" style="margin-top:14px"></div>
 </section>
-<section id="sec-program" style="display:none"><h2>12월 17일 (목)</h2><table><tr><td style='white-space:nowrap'><b>09:00</b></td><td>등록</td></tr><tr><td style='white-space:nowrap'><b>10:30</b></td><td>개회예배</td></tr><tr><td style='white-space:nowrap'><b>11:30</b></td><td>환영사 · 오리엔테이션</td></tr><tr><td style='white-space:nowrap'><b>12:00</b></td><td>점심 (가족) + 입실</td></tr><tr><td style='white-space:nowrap'><b>13:30</b></td><td>웃음치료 1</td></tr><tr><td style='white-space:nowrap'><b>15:00</b></td><td>티타임</td></tr><tr><td style='white-space:nowrap'><b>15:30</b></td><td>대사관 특강 (박성준 영사)</td></tr><tr><td style='white-space:nowrap'><b>17:00</b></td><td>AI 특강 1</td></tr><tr><td style='white-space:nowrap'><b>18:30</b></td><td>저녁 (지역)</td></tr><tr><td style='white-space:nowrap'><b>20:00</b></td><td>저녁집회 1</td></tr><tr><td style='white-space:nowrap'><b>22:00</b></td><td>친교의 밤</td></tr></table><h2>12월 18일 (금)</h2><table><tr><td style='white-space:nowrap'><b>07:30</b></td><td>아침</td></tr><tr><td style='white-space:nowrap'><b>08:30</b></td><td>선교사소개 1</td></tr><tr><td style='white-space:nowrap'><b>09:00</b></td><td>AI 특강 2</td></tr><tr><td style='white-space:nowrap'><b>10:30</b></td><td>휴식</td></tr><tr><td style='white-space:nowrap'><b>11:00</b></td><td>웃음치료 2</td></tr><tr><td style='white-space:nowrap'><b>12:30</b></td><td>점심 (연령)</td></tr><tr><td style='white-space:nowrap'><b>14:30</b></td><td>자유시간</td></tr><tr><td style='white-space:nowrap'><b>18:00</b></td><td>저녁 (사역)</td></tr><tr><td style='white-space:nowrap'><b>19:30</b></td><td>저녁집회 2</td></tr><tr><td style='white-space:nowrap'><b>22:00</b></td><td>친교의 밤</td></tr></table><h2>12월 19일 (토)</h2><table><tr><td style='white-space:nowrap'><b>07:30</b></td><td>아침</td></tr><tr><td style='white-space:nowrap'><b>08:30</b></td><td>선교사소개 2</td></tr><tr><td style='white-space:nowrap'><b>09:00</b></td><td>총회</td></tr><tr><td style='white-space:nowrap'><b>10:30</b></td><td>티타임 + 체크아웃</td></tr><tr><td style='white-space:nowrap'><b>11:00</b></td><td>폐회예배</td></tr><tr><td style='white-space:nowrap'><b>12:30</b></td><td>점심 (자유)</td></tr></table></section>
-<section id="sec-youth" style="display:none"><h2>청소년 방배정</h2><table><tr><td style='white-space:nowrap'><b>청소년1</b></td><td>정서희, 김단비, 허유진</td></tr><tr><td style='white-space:nowrap'><b>청소년2</b></td><td>이예림, 박주은, 배다혜</td></tr><tr><td style='white-space:nowrap'><b>청소년3</b></td><td>김진강, 박요엘, 여은목</td></tr><tr><td style='white-space:nowrap'><b>청소년4</b></td><td>홍이준, 홍이음, 홍이완</td></tr><tr><td style='white-space:nowrap'><b>청소년5</b></td><td>정재하, 정루하, 이예준</td></tr><tr><td style='white-space:nowrap'><b>청소년6</b></td><td>박성환, 박성준, 김시온</td></tr></table>
-<h2>청소년 프로그램</h2>
-<h3>12월 17일 (목)</h3>
-<table>
-<tr><td style='white-space:nowrap'><b>14:30–18:00</b></td><td>(3시간 30분)<br>
-- 자기소개<br>- 야외 게임 (1시간): 미니 올림픽<br>- 수영 (2시간–2시간 30분)</td></tr>
-<tr><td style='white-space:nowrap'><b>19:30–21:30</b></td><td>저녁집회 (2시간)<br>
-- 말씀 간단히: 예수님 탄생<br>- 실내활동: 트리 만들기</td></tr>
-</table>
-<h3>12월 18일 (금)</h3>
-<table>
-<tr><td style='white-space:nowrap'><b>08:30–12:30</b></td><td>(4시간)<br>
-- 수영 2 (2시간–2시간 30분)<br>- 야외 게임 (1시간): 미니 올림픽</td></tr>
-<tr><td style='white-space:nowrap'><b>19:30–21:30</b></td><td>저녁집회 (2시간)<br>
-- 말씀 간단히: 사람을 낚는 어부가 되게 하리라<br>- 실내활동: 사람을 낚는 어부 만들기</td></tr>
-</table>
-<h3>12월 19일 (토)</h3>
-<table>
-<tr><td style='white-space:nowrap'><b>08:30–10:30</b></td><td>(2시간)<br>
-- 실내: 블레싱카드 만들기, 후원편지 쓰기</td></tr>
-</table>
+
+<section id="sec-program" style="display:none">
+  <h2>프로그램</h2>
+  <div class="days" id="days"></div>
+  <ul class="tl" id="tl"></ul>
 </section>
-<section id="sec-hotel" style="display:none"><h2>호텔 안내도</h2><img src="map.jpg" alt="Speke Resort 배치도" style="width:100%;height:auto"><table><tr><td style='white-space:nowrap'><b>1</b></td><td>Main Entrance</td><td>정문</td></tr><tr><td style='white-space:nowrap'><b>2</b></td><td>Eastern Car Park</td><td>동쪽 주차장</td></tr><tr><td style='white-space:nowrap'><b>3</b></td><td>Reception</td><td>리셉션</td></tr><tr><td style='white-space:nowrap'><b>4</b></td><td>Nyanja / Lake Terrace Restaurant</td><td>냔자/레이크테라스 식당</td></tr><tr><td style='white-space:nowrap'><b>5</b></td><td>SRM Poolside Restaurant</td><td>수영장 옆 식당</td></tr><tr><td style='white-space:nowrap'><b>6</b></td><td>Sunset Restaurant</td><td>선셋 식당</td></tr><tr><td style='white-space:nowrap'><b>7</b></td><td>Marina Restaurant</td><td>마리나 식당</td></tr><tr><td style='white-space:nowrap'><b>8</b></td><td>Lake Grill</td><td>레이크 그릴</td></tr><tr><td style='white-space:nowrap'><b>9</b></td><td>Bake-o-logy</td><td>베이커리</td></tr><tr><td style='white-space:nowrap'><b>10</b></td><td>Viking Bar</td><td>바이킹 바</td></tr><tr><td style='white-space:nowrap'><b>11</b></td><td>Presidential Suites</td><td>프레지덴셜 스위트</td></tr><tr><td style='white-space:nowrap'><b>12</b></td><td>Executive Suites</td><td>이그제큐티브 스위트</td></tr><tr><td style='white-space:nowrap'><b>13</b></td><td>Executive Rooms</td><td>이그제큐티브 객실</td></tr><tr><td style='white-space:nowrap'><b>14</b></td><td>Presidential Cottages</td><td>프레지덴셜 코티지</td></tr><tr><td style='white-space:nowrap'><b>15</b></td><td>Superior Rooms</td><td>슈피리어 객실</td></tr><tr><td style='white-space:nowrap'><b>16</b></td><td>Junior Suites</td><td>주니어 스위트</td></tr><tr><td style='white-space:nowrap'><b>17</b></td><td>Studio Rooms</td><td>스튜디오 객실</td></tr><tr><td style='white-space:nowrap'><b>18</b></td><td>Deluxe Rooms</td><td>디럭스 객실</td></tr><tr><td style='white-space:nowrap'><b>19</b></td><td>Garden Villas</td><td>가든 빌라</td></tr><tr><td style='white-space:nowrap'><b>20</b></td><td>Calabash Spa & Salon</td><td>칼라바시 스파·미용실</td></tr><tr><td style='white-space:nowrap'><b>21</b></td><td>Olympic Size Swimming Pool</td><td>올림픽 규격 수영장</td></tr><tr><td style='white-space:nowrap'><b>22</b></td><td>Infinity Pool</td><td>인피니티 풀</td></tr><tr><td style='white-space:nowrap'><b>23</b></td><td>Marina</td><td>마리나(선착장)</td></tr><tr><td style='white-space:nowrap'><b>24</b></td><td>Equestrian Centre</td><td>승마장</td></tr><tr><td style='white-space:nowrap'><b>25</b></td><td>East Wing - Conference rooms</td><td>동쪽동 회의실</td></tr><tr><td style='white-space:nowrap'><b>26</b></td><td>Speke Ballroom Gardens</td><td>스피케 볼룸 정원</td></tr><tr><td style='white-space:nowrap'><b>27</b></td><td>West Wing - Conference rooms</td><td>서쪽동 회의실</td></tr><tr><td style='white-space:nowrap'><b>28</b></td><td>Commonwealth Banquet Hall</td><td>커먼웰스 연회장</td></tr><tr><td style='white-space:nowrap'><b>29</b></td><td>Lakeside</td><td>호숫가</td></tr><tr><td style='white-space:nowrap'><b>30</b></td><td>Lower Peace Hub</td><td>아래쪽 피스 허브</td></tr><tr><td style='white-space:nowrap'><b>31</b></td><td>Upper Peace Hub</td><td>위쪽 피스 허브</td></tr><tr><td style='white-space:nowrap'><b>32</b></td><td>Flag Mast</td><td>깃대</td></tr><tr><td style='white-space:nowrap'><b>33</b></td><td>Mango Gardens</td><td>망고 정원</td></tr><tr><td style='white-space:nowrap'><b>34</b></td><td>Speke Resort Convention Centre</td><td>스피케 리조트 컨벤션 센터</td></tr><tr><td style='white-space:nowrap'><b>35</b></td><td>West Car Park</td><td>서쪽 주차장</td></tr><tr><td style='white-space:nowrap'><b>36</b></td><td>West Entrance</td><td>서쪽 입구</td></tr><tr><td style='white-space:nowrap'><b>37</b></td><td>Marina Gardens</td><td>마리나 정원</td></tr><tr><td style='white-space:nowrap'><b>38</b></td><td>Service Entry</td><td>직원·서비스 입구</td></tr></table></section>
+
+<section id="sec-youth" style="display:none">
+  <h2>청소년 방배정</h2>
+  <div class="rooms">
+    <div class="room"><h3>청소년 1</h3><p>정서희<br>김단비<br>허유진</p></div>
+    <div class="room"><h3>청소년 2</h3><p>이예림<br>박주은<br>배다혜</p></div>
+    <div class="room"><h3>청소년 3</h3><p>김진강<br>박요엘<br>여은목</p></div>
+    <div class="room"><h3>청소년 4</h3><p>홍이준<br>홍이음<br>홍이완</p></div>
+    <div class="room"><h3>청소년 5</h3><p>정재하<br>정루하<br>이예준</p></div>
+    <div class="room"><h3>청소년 6</h3><p>박성환<br>박성준<br>김시온</p></div>
+  </div>
+
+  <h2>청소년 프로그램</h2>
+  <div class="card pad yday">
+    <h3>12월 17일 (목)</h3>
+    <div class="yslot"><time>14:30–18:00</time><div class="what"><em>3시간 30분</em>
+      <ul><li>자기소개</li><li>야외 게임 (1시간): 미니 올림픽</li><li>수영 (2시간–2시간 30분)</li></ul></div></div>
+    <div class="yslot"><time>19:30–21:30</time><div class="what">저녁집회 <em>(2시간)</em>
+      <ul><li>말씀 간단히: 예수님 탄생</li><li>실내활동: 트리 만들기</li></ul></div></div>
+  </div>
+  <div class="card pad yday">
+    <h3>12월 18일 (금)</h3>
+    <div class="yslot"><time>08:30–12:30</time><div class="what"><em>4시간</em>
+      <ul><li>수영 2 (2시간–2시간 30분)</li><li>야외 게임 (1시간): 미니 올림픽</li></ul></div></div>
+    <div class="yslot"><time>19:30–21:30</time><div class="what">저녁집회 <em>(2시간)</em>
+      <ul><li>말씀 간단히: 사람을 낚는 어부가 되게 하리라</li><li>실내활동: 사람을 낚는 어부 만들기</li></ul></div></div>
+  </div>
+  <div class="card pad yday">
+    <h3>12월 19일 (토)</h3>
+    <div class="yslot"><time>08:30–10:30</time><div class="what"><em>2시간</em>
+      <ul><li>실내: 블레싱카드 만들기, 후원편지 쓰기</li></ul></div></div>
+  </div>
+</section>
+
+<section id="sec-hotel" style="display:none">
+  <h2>호텔 안내도</h2>
+  <div class="card"><img src="map.jpg" alt="Speke Resort 배치도" class="mapimg" onclick="zoom()"></div>
+  <input type="text" class="search" id="q" placeholder="🔎 번호나 이름으로 찾기 (예: 수영장, 21)" oninput="filterPlaces()">
+  <div class="card"><ul class="places" id="places"></ul></div>
+</section>
 
 <section id="sec-photo" style="display:none">
-<h2>사진 올리기</h2>
-<p style="color:#666">수련회 사진을 올려주세요. 원본 그대로 저장됩니다. 아래에서 다른 분 사진도 보고 다운로드할 수 있어요.</p>
-<input type="file" id="photofiles" accept="image/*" multiple style="font-size:16px;margin:8px 0">
-<button onclick="uploadPhotos()">올리기</button>
-<span id="photomsg" style="color:green"></span>
-<div id="gallery" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:16px"></div>
+  <h2>사진 나눔</h2>
+  <div class="upload">
+    <div style="font-size:34px">📷</div>
+    <label for="photofiles">수련회 사진을 올려주세요</label>
+    <span class="muted" style="font-size:13.5px">원본 그대로 저장돼요. 다른 분 사진을 눌러 다운로드할 수 있어요.</span>
+    <input type="file" id="photofiles" accept="image/*" multiple>
+    <button class="btn" onclick="uploadPhotos()">올리기</button>
+    <span id="photomsg" class="msg"></span>
+  </div>
+  <div id="gallery"></div>
 </section>
+
+</main>
+<footer><b>승리하는 믿음</b> · 2026 한선협수련회</footer>
+
+<div id="lb" onclick="if(event.target.id==='lb')unzoom()"><button onclick="unzoom()" aria-label="닫기">✕</button><img src="map.jpg" alt="확대 지도"></div>
+
 <script>
+/* ---------- Tabs ---------- */
 function show(k){
   ['notice','program','youth','hotel','photo'].forEach(function(x){
     document.getElementById('sec-'+x).style.display=x===k?'block':'none';
     document.getElementById('tab-'+x).className=x===k?'on':'';
   });
+  const top=document.querySelector('nav').offsetTop;
+  if(window.scrollY>top) window.scrollTo({top:top,behavior:'smooth'});
 }
-const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function zoom(){document.getElementById('lb').style.display='block';document.body.style.overflow='hidden'}
+function unzoom(){document.getElementById('lb').style.display='none';document.body.style.overflow=''}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Program ---------- */
+const PROGRAM=[
+ {d:17,w:'목',items:[['09:00','등록'],['10:30','개회예배'],['11:30','환영사 · 오리엔테이션'],['12:00','점심 (가족) + 입실'],['13:30','웃음치료 1'],['15:00','티타임'],['15:30','대사관 특강 (박성준 영사)'],['17:00','AI 특강 1'],['18:30','저녁 (지역)'],['20:00','저녁집회 1'],['22:00','친교의 밤']]},
+ {d:18,w:'금',items:[['07:30','아침'],['08:30','선교사소개 1'],['09:00','AI 특강 2'],['10:30','휴식'],['11:00','웃음치료 2'],['12:30','점심 (연령)'],['14:30','자유시간'],['18:00','저녁 (사역)'],['19:30','저녁집회 2'],['22:00','친교의 밤']]},
+ {d:19,w:'토',items:[['07:30','아침'],['08:30','선교사소개 2'],['09:00','총회'],['10:30','티타임 + 체크아웃'],['11:00','폐회예배'],['12:30','점심 (자유)']]}
+];
+function kind(t){
+  if(/예배|집회/.test(t))return['worship','<span class="tag w">예배</span>'];
+  if(/특강|웃음치료|선교사소개|총회/.test(t))return['lecture','<span class="tag l">세션</span>'];
+  if(/아침|점심|저녁 \(|티타임/.test(t))return['meal','<span class="tag m">식사·쉼</span>'];
+  return['',''];
+}
+function kampala(){ // East Africa Time, UTC+3
+  const n=new Date(Date.now()+3*3600e3);
+  return{y:n.getUTCFullYear(),m:n.getUTCMonth()+1,d:n.getUTCDate(),min:n.getUTCHours()*60+n.getUTCMinutes()};
+}
+const toMin=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
+let curDay=0;
+function renderDays(){
+  document.getElementById('days').innerHTML=PROGRAM.map((p,i)=>
+    '<button class="'+(i===curDay?'on':'')+'" onclick="pickDay('+i+')"><small>12월 '+p.d+'일</small><strong>'+p.w+'요일</strong></button>').join('');
+}
+function renderProgram(){
+  const k=kampala(), p=PROGRAM[curDay], today=(k.y===2026&&k.m===12&&k.d===p.d);
+  let liveIdx=-1;
+  if(today){p.items.forEach((it,i)=>{if(toMin(it[0])<=k.min)liveIdx=i});}
+  document.getElementById('tl').innerHTML=p.items.map((it,i)=>{
+    const [cls,tag]=kind(it[1]);
+    let st=''; if(today){ if(i===liveIdx)st=' live'; else if(i<liveIdx)st=' past'; }
+    return '<li class="t-'+cls+st+'"><time>'+it[0]+'</time><span class="dot"></span><div class="ev">'+esc(it[1])+tag+'</div></li>';
+  }).join('');
+}
+function pickDay(i){curDay=i;renderDays();renderProgram()}
+function initProgram(){
+  const k=kampala();
+  if(k.y===2026&&k.m===12){const i=PROGRAM.findIndex(p=>p.d===k.d);if(i>=0)curDay=i;}
+  renderDays();renderProgram();
+  // "지금" banner in hero
+  const p=PROGRAM.find(p=>k.y===2026&&k.m===12&&p.d===k.d);
+  if(p){
+    let cur=null,next=null;
+    p.items.forEach(it=>{if(toMin(it[0])<=k.min)cur=it;else if(!next)next=it;});
+    const el=document.getElementById('now');
+    let h='';
+    if(cur)h+='지금 · <b>'+esc(cur[1])+'</b>';
+    if(next)h+=(h?'&nbsp;&nbsp;|&nbsp;&nbsp;':'')+'다음 · '+next[0]+' '+esc(next[1]);
+    if(h){el.innerHTML=h;el.style.display='block';}
+  }
+}
+
+/* ---------- Hotel ---------- */
+const PLACES=[[1,'Main Entrance','정문'],[2,'Eastern Car Park','동쪽 주차장'],[3,'Reception','리셉션'],[4,'Nyanja / Lake Terrace Restaurant','냔자/레이크테라스 식당'],[5,'SRM Poolside Restaurant','수영장 옆 식당'],[6,'Sunset Restaurant','선셋 식당'],[7,'Marina Restaurant','마리나 식당'],[8,'Lake Grill','레이크 그릴'],[9,'Bake-o-logy','베이커리'],[10,'Viking Bar','바이킹 바'],[11,'Presidential Suites','프레지덴셜 스위트'],[12,'Executive Suites','이그제큐티브 스위트'],[13,'Executive Rooms','이그제큐티브 객실'],[14,'Presidential Cottages','프레지덴셜 코티지'],[15,'Superior Rooms','슈피리어 객실'],[16,'Junior Suites','주니어 스위트'],[17,'Studio Rooms','스튜디오 객실'],[18,'Deluxe Rooms','디럭스 객실'],[19,'Garden Villas','가든 빌라'],[20,'Calabash Spa & Salon','칼라바시 스파·미용실'],[21,'Olympic Size Swimming Pool','올림픽 규격 수영장'],[22,'Infinity Pool','인피니티 풀'],[23,'Marina','마리나(선착장)'],[24,'Equestrian Centre','승마장'],[25,'East Wing - Conference rooms','동쪽동 회의실'],[26,'Speke Ballroom Gardens','스피케 볼룸 정원'],[27,'West Wing - Conference rooms','서쪽동 회의실'],[28,'Commonwealth Banquet Hall','커먼웰스 연회장'],[29,'Lakeside','호숫가'],[30,'Lower Peace Hub','아래쪽 피스 허브'],[31,'Upper Peace Hub','위쪽 피스 허브'],[32,'Flag Mast','깃대'],[33,'Mango Gardens','망고 정원'],[34,'Speke Resort Convention Centre','스피케 리조트 컨벤션 센터'],[35,'West Car Park','서쪽 주차장'],[36,'West Entrance','서쪽 입구'],[37,'Marina Gardens','마리나 정원'],[38,'Service Entry','직원·서비스 입구']];
+const KEY=[1,9,12];
+function filterPlaces(){
+  const q=(document.getElementById('q').value||'').trim().toLowerCase();
+  const list=PLACES.filter(p=>!q||String(p[0])===q||p[1].toLowerCase().includes(q)||p[2].includes(q));
+  document.getElementById('places').innerHTML=list.length?list.map(p=>
+    '<li class="'+(KEY.includes(p[0])?'key':'')+'"><div class="pin"><span>'+p[0]+'</span></div><div><div class="en">'+esc(p[1])+'</div><div class="ko">'+esc(p[2])+'</div></div></li>').join('')
+    :'<li class="muted">찾는 장소가 없어요.</li>';
+}
+
+/* ---------- Notice board ---------- */
 async function loadAds(){
   try{const ads=await (await fetch("https://keys-api.team.ug/ads")).json();
   document.getElementById('adlist').innerHTML=ads.length?ads.map(a=>
-    '<div style="border:1px solid #ddd;border-radius:8px;padding:10px;margin-bottom:8px"><b>'+esc(a.name)+'</b><div style="white-space:pre-wrap;margin-top:4px">'+esc(a.text)+'</div></div>').join('')
-    :'<p style="color:#888">아직 글이 없습니다.</p>';
+    '<div class="post"><b>'+esc(a.name)+'</b><div>'+esc(a.text)+'</div></div>').join('')
+    :'<p class="muted" style="text-align:center">아직 글이 없습니다. 첫 소식을 남겨주세요!</p>';
   }catch(e){}
 }
 async function postAd(){
@@ -82,15 +357,20 @@ async function postAd(){
   if(!name||!text){msg.textContent='이름과 내용을 넣어주세요.';return;}
   msg.textContent='올리는 중...';
   try{const r=await fetch("https://keys-api.team.ug/ads",{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,text})});
-  if(r.ok){msg.textContent='올렸습니다.';document.getElementById('adtext').value='';loadAds();
+    if(r.ok){msg.textContent='올렸습니다.';document.getElementById('adtext').value='';loadAds();}
+    else msg.textContent='실패했습니다.';
+  }catch(e){msg.textContent='실패했습니다.';}
+}
+
+/* ---------- Photos ---------- */
 const PHOTO_API = "https://script.google.com/macros/s/AKfycbwROqmOKNgOVvZnOyWAwjhOso7ySpEVieau1-sEbAcJxUoph4QVesm4kQanDLwXErid/exec";
 async function loadGallery(){
   try{
     const list = await (await fetch(PHOTO_API)).json();
     document.getElementById('gallery').innerHTML = list.length ? list.map(f =>
-      '<a href="https://drive.google.com/uc?export=download&id='+f.id+'" target="_blank" rel="noopener">'
-      + '<img src="https://drive.google.com/thumbnail?id='+f.id+'&sz=w400" loading="lazy" style="width:100%;height:150px;object-fit:cover;border-radius:8px" alt="">'
-      + '</a>').join('') : '<p style="color:#888">아직 사진이 없습니다.</p>';
+      '<a href="https://drive.google.com/uc?export=download&id='+encodeURIComponent(f.id)+'" target="_blank" rel="noopener">'
+      + '<img src="https://drive.google.com/thumbnail?id='+encodeURIComponent(f.id)+'&sz=w400" loading="lazy" alt="">'
+      + '</a>').join('') : '<p class="empty">아직 사진이 없습니다.</p>';
   }catch(e){}
 }
 function fileToBase64(file){
@@ -122,10 +402,10 @@ async function uploadPhotos(){
   input.value = '';
   loadGallery();
 }
-loadGallery();
-}
-  else msg.textContent='실패했습니다.';
-  }catch(e){msg.textContent='실패했습니다.';}
-}
+
+initProgram();
+filterPlaces();
 loadAds();
+loadGallery();
+setInterval(()=>{ if(document.getElementById('sec-program').style.display!=='none') renderProgram(); },60000);
 </script></body></html>
