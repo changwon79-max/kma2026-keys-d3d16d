@@ -136,9 +136,28 @@ textarea{resize:vertical;min-height:48px}
 .upload label{font-weight:700;color:var(--lake);cursor:pointer}
 .upload input{font-size:15px;max-width:100%}
 #gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin-top:16px}
-#gallery a{display:block;border-radius:10px;overflow:hidden;aspect-ratio:1;background:#e8e3d8}
+#gallery button{display:block;border:0;padding:0;cursor:pointer;border-radius:10px;overflow:hidden;aspect-ratio:1;background:#e8e3d8}
 #gallery img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
-#gallery a:active img{transform:scale(1.04)}
+#gallery button:active img{transform:scale(1.04)}
+#recent{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#recent button{display:block;border:0;padding:0;cursor:pointer;border-radius:10px;overflow:hidden;aspect-ratio:1;background:#e8e3d8}
+#recent img{width:100%;height:100%;object-fit:cover}
+h2 .more{font-size:14px;font-weight:600;color:var(--teal);text-decoration:none;margin-left:auto}
+/* Photo viewer */
+#pv{position:fixed;inset:0;z-index:60;background:#05090c;display:none;flex-direction:column;color:#fff;touch-action:pan-y}
+#pv.open{display:flex}
+#pv .bar{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
+#pv .cnt{font-size:15px;opacity:.85;font-variant-numeric:tabular-nums}
+#pv .x{font-size:22px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+#pv .stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#pv .stage img{max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;transition:opacity .2s}
+#pv .stage img.loading{opacity:.35}
+#pv .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:26px;cursor:pointer}
+#pv .prev{left:0;border-radius:0 12px 12px 0}#pv .next{right:0;border-radius:12px 0 0 12px}
+#pv .foot{padding:12px 16px calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+#pv .dl{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:16px;color:#fff;
+  background:linear-gradient(135deg,var(--gold),#c48a2a);padding:13px 22px;border-radius:12px}
+#pv .hint{font-size:12.5px;opacity:.6;text-align:center;margin-top:6px}
 .empty{color:var(--muted);text-align:center;padding:18px 0;grid-column:1/-1}
 
 footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 calc(28px + env(safe-area-inset-bottom))}
@@ -198,6 +217,11 @@ footer b{color:var(--lake)}
     </div>
   </div>
   <div id="adlist" style="margin-top:14px"></div>
+
+  <div id="recentwrap" style="display:none">
+    <h2 style="justify-content:space-between"><span>최근 사진</span><a href="#" onclick="show('photo');return false" class="more">전체 보기 ›</a></h2>
+    <div id="recent"></div>
+  </div>
 </section>
 
 <section id="sec-program" style="display:none">
@@ -251,7 +275,7 @@ footer b{color:var(--lake)}
   <div class="upload">
     <div style="font-size:34px">📷</div>
     <label for="photofiles">수련회 사진을 올려주세요</label>
-    <span class="muted" style="font-size:13.5px">원본 그대로 저장돼요. 다른 분 사진을 눌러 다운로드할 수 있어요.</span>
+    <span class="muted" style="font-size:13.5px">원본 그대로 저장돼요. 사진을 눌러 크게 보고, 원본을 다운로드할 수 있어요.</span>
     <input type="file" id="photofiles" accept="image/*" multiple>
     <button class="btn" onclick="uploadPhotos()">올리기</button>
     <span id="photomsg" class="msg"></span>
@@ -262,6 +286,15 @@ footer b{color:var(--lake)}
 </main>
 <footer><b>승리하는 믿음</b> · 2026 한선협수련회</footer>
 
+<div id="pv" role="dialog" aria-label="사진 보기">
+  <div class="bar"><span class="cnt" id="pvcnt"></span><button class="x" onclick="closePV()" aria-label="닫기">✕</button></div>
+  <div class="stage" id="pvstage">
+    <img id="pvimg" alt="">
+    <button class="nav prev" onclick="stepPV(-1)" aria-label="이전">‹</button>
+    <button class="nav next" onclick="stepPV(1)" aria-label="다음">›</button>
+  </div>
+  <div class="foot"><div><a class="dl" id="pvdl" target="_blank" rel="noopener">⬇ 원본 다운로드</a><div class="hint">좌우로 밀어서 넘겨보세요</div></div></div>
+</div>
 <div id="lb" onclick="if(event.target.id==='lb')unzoom()"><button onclick="unzoom()" aria-label="닫기">✕</button><img src="map.jpg" alt="확대 지도"></div>
 
 <script>
@@ -363,10 +396,17 @@ const PHOTO_API = "https://script.google.com/macros/s/AKfycbwROqmOKNgOVvZnOyWAwj
 async function loadGallery(){
   try{
     const list = await (await fetch(PHOTO_API)).json();
-    document.getElementById('gallery').innerHTML = list.length ? list.map(f =>
-      '<a href="https://drive.google.com/uc?export=download&id='+encodeURIComponent(f.id)+'" target="_blank" rel="noopener">'
-      + '<img src="https://drive.google.com/thumbnail?id='+encodeURIComponent(f.id)+'&sz=w400" loading="lazy" alt="">'
-      + '</a>').join('') : '<p class="empty">아직 사진이 없습니다.</p>';
+    const ts=f=>Date.parse(f.created||f.createdTime||f.date||f.updated||f.time||'')||0;
+    if(list.some(f=>ts(f))) list.sort((a,b)=>ts(b)-ts(a));   // 날짜 정보가 있으면 최신순
+    PHOTOS = list.map(f=>f.id);
+    const rec=list.slice(0,6);
+    document.getElementById('recentwrap').style.display=rec.length?'block':'none';
+    document.getElementById('recent').innerHTML=rec.map((f,i)=>
+      '<button onclick="show(\'photo\')" aria-label="사진 갤러리로 가기"><img src="'+thumb(f.id,300)+'" loading="lazy" alt=""></button>').join('');
+    document.getElementById('gallery').innerHTML = list.length ? list.map((f,i) =>
+      '<button onclick="openPV('+i+')" aria-label="사진 '+(i+1)+' 크게 보기">'
+      + '<img src="'+thumb(f.id,400)+'" loading="lazy" alt="">'
+      + '</button>').join('') : '<p class="empty">아직 사진이 없습니다.</p>';
   }catch(e){}
 }
 function fileToBase64(file){
@@ -398,6 +438,41 @@ async function uploadPhotos(){
   input.value = '';
   loadGallery();
 }
+
+
+/* ---------- Photo viewer ---------- */
+let PHOTOS=[], pvi=0;
+const thumb=(id,w)=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+w;
+const original=id=>'https://drive.google.com/uc?export=download&id='+encodeURIComponent(id);
+const pvW=()=>Math.min(2000,Math.round(Math.max(screen.width,screen.height)*(window.devicePixelRatio||1)));
+function showPV(){
+  const id=PHOTOS[pvi], img=document.getElementById('pvimg');
+  img.classList.add('loading');
+  img.src=thumb(id,400);                 // 즉시 작은 미리보기
+  const big=new Image(); big.onload=()=>{ if(PHOTOS[pvi]===id){img.src=big.src;img.classList.remove('loading');} };
+  big.src=thumb(id,pvW());               // 화면 크기에 맞는 선명한 미리보기
+  document.getElementById('pvdl').href=original(id);
+  document.getElementById('pvcnt').textContent=(pvi+1)+' / '+PHOTOS.length;
+  const one=PHOTOS.length<2;
+  document.querySelectorAll('#pv .nav').forEach(b=>b.style.display=one?'none':'');
+  [1,-1].forEach(d=>{ if(PHOTOS.length>1){ new Image().src=thumb(PHOTOS[(pvi+d+PHOTOS.length)%PHOTOS.length],pvW()); } });
+}
+function openPV(i){pvi=i;document.getElementById('pv').classList.add('open');document.body.style.overflow='hidden';showPV();}
+function closePV(){document.getElementById('pv').classList.remove('open');document.body.style.overflow='';}
+function stepPV(d){if(!PHOTOS.length)return;pvi=(pvi+d+PHOTOS.length)%PHOTOS.length;showPV();}
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('pv').classList.contains('open'))return;
+  if(e.key==='Escape')closePV(); else if(e.key==='ArrowLeft')stepPV(-1); else if(e.key==='ArrowRight')stepPV(1);
+});
+(function(){
+  const st=document.getElementById('pvstage'); let x0=null,y0=null;
+  st.addEventListener('touchstart',e=>{if(e.touches.length===1){x0=e.touches[0].clientX;y0=e.touches[0].clientY;}},{passive:true});
+  st.addEventListener('touchend',e=>{
+    if(x0===null)return; const t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0; x0=null;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))stepPV(dx<0?1:-1);
+    else if(dy>90&&Math.abs(dy)>Math.abs(dx))closePV();
+  },{passive:true});
+})();
 
 initProgram();
 filterPlaces();
