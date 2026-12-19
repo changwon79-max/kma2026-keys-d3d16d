@@ -1030,4 +1030,11 @@ resumeQueue();
 yLoad();
 
 
+
+function showMat(k){
+  ['day1','day2'].forEach(x=>{
+    document.getElementById('mat-'+x).style.display=x===k?'block':'none';
+    document.getElementById('subtab-'+x).className=x===k?'on':'';
+  });
+}
 </script></body></html>
