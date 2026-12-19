@@ -253,7 +253,7 @@ footer b{color:var(--lake)}
   <h2>클로드(Claude)란?</h2>
   <div class="card pad">
     <p>클로드는 Anthropic이 만든 AI 비서입니다. 설교·강의 준비, 문서 작성과 번역, 자료 정리, 홈페이지·프로그램 제작까지 사역의 많은 일을 도와줍니다. 한국어로 편하게 대화하듯 쓰면 됩니다.</p>
-    <p><b>우리가 사용하게 될 버전</b>은 <b>Claude Team(팀 요금제)</b>입니다. 개인용 Pro와 같은 최신 모델을 쓰면서, 팀 단위로 관리되는 버전입니다. 원래 가격은 1인당 월 $25이지만, 비영리 단체 할인으로 <b>1인당 월 $2.5</b>에 사용할 수 있습니다. 환율 변동을 고려해 <b>월 12,000실링</b>을 모바일 머니로 받겠습니다.</p><p><b>신청 방법</b><br>1. 아래 신청란에 이름·이메일·전화번호를 넣어 주세요.<br>2. 모바일 머니로 <b>12,000실링</b>을 보내 주세요. <b>078 438 0414 (Lee Chang Won)</b><br>3. 확인 후 초대 메일을 보내 드립니다.</p>
+    <p><b>우리가 사용하게 될 버전</b>은 <b>Claude Team(팀 요금제)</b>입니다. 개인용 Pro와 같은 최신 모델을 쓰면서, 팀 단위로 관리되는 버전입니다. 원래 가격은 1인당 월 $25이지만, 비영리 단체 할인으로 <b>1인당 월 $2.5</b>에 사용할 수 있습니다. 환율 변동을 고려해 <b>월 12,000실링</b>을 모바일 머니로 받겠습니다.</p><p><b>신청 방법</b><br>1. 아래 신청란에 이름·이메일·전화번호와 희망 팀 아이디를 넣어 주세요.<br>2. 모바일 머니로 <b>12,000실링</b>을 보내 주세요. <b>078 438 0414 (Lee Chang Won)</b><br>3. 확인 후 초대 메일을 보내 드립니다.</p>
   </div>
   <h2>신청란</h2>
   <div class="card pad">
@@ -261,6 +261,7 @@ footer b{color:var(--lake)}
       <div class="row">
         <input type="text" id="a-name" maxlength="30" placeholder="이름">
         <input type="text" id="a-team" maxlength="60" placeholder="소속 팀·교회">
+        <input type="text" id="a-teamid" maxlength="60" placeholder="희망 팀 아이디 (예: hong@team.ug)">
       </div>
       <div class="row">
         <input type="email" id="a-email" maxlength="120" placeholder="이메일 (초대 받을 주소)">
@@ -812,6 +813,7 @@ async function aLoad(){
 async function aPost(){
   const name=document.getElementById('a-name').value.trim();
   const team=document.getElementById('a-team').value.trim();
+  const teamid=document.getElementById('a-teamid').value.trim();
   const email=document.getElementById('a-email').value.trim();
   const phone=document.getElementById('a-phone').value.trim();
   const note=document.getElementById('a-note').value.trim();
@@ -819,9 +821,9 @@ async function aPost(){
   if(!name){msg.textContent='이름을 적어주세요.';return;}
   if(!email){msg.textContent='초대 받을 이메일을 적어주세요.';return;}
   const r=await fetch(APPLY_API,{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({name,team,email,phone,note})});
+    body:JSON.stringify({name,team,teamid,email,phone,note})});
   if(r.ok){msg.textContent='신청됐습니다. 초대 메일을 보내 드리겠습니다.';
-    ['a-name','a-team','a-email','a-phone','a-note'].forEach(id=>document.getElementById(id).value='');
+    ['a-name','a-team','a-teamid','a-email','a-phone','a-note'].forEach(id=>document.getElementById(id).value='');
     aLoad();}
   else msg.textContent='신청에 실패했습니다.';
 }
