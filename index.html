@@ -246,6 +246,7 @@ footer b{color:var(--lake)}
 <button id="tab-apply" class="on" onclick="show('apply')">클로드 신청</button>
 <button id="tab-photo" onclick="show('photo')">사진첩</button>
 <button id="tab-material" onclick="show('material')">특강 자료</button>
+<button id="tab-nusang" onclick="show('nusang')">누상일모</button>
 <button id="tab-qa" onclick="show('qa')">질의응답</button>
 </div></nav>
 
@@ -431,6 +432,35 @@ footer b{color:var(--lake)}
 </div>
 </div>
 </section>
+
+<section id="sec-nusang" style="display:none">
+<h2>누·상·일·모</h2>
+<div class="card pad">
+<p>클로드에게 부탁할 때 외울 공식은 딱 하나입니다. 클로드는 오늘 처음 출근한 비서입니다. 똑똑하지만 선교사님 사정을 하나도 모릅니다. 누구에게, 왜, 어떤 분위기로 쓸지 알려 줘야 합니다.</p>
+<p><b>누 · 누구로서</b><br>"너는 20년 경력 아프리카 선교사이자 교육 전문가야"</p>
+<p><b>상 · 상황</b><br>"우간다 시골 교회, 전기 불안정, 청소년 30명"<br>가장 중요한 것은 '상'입니다. 전기, 인터넷, 언어, 문화, 신앙 배경을 알려 주세요.</p>
+<p><b>일 · 할 일</b><br>"다음 주 성경공부 1시간 교안을 만들어 줘"</p>
+<p><b>모 · 모양</b><br>"표로, 쉬운 영어로, 활동 2개 포함"</p>
+</div>
+<h2>같은 AI, 다른 결과</h2>
+<div class="card pad">
+<p>"후원자에게 보낼 편지 써 줘"만 하면 뻔한 감사 편지가 나옵니다. 누·상·일·모로 부탁하면 우물 완공, 아이들 200명, "Webale Yesu!(예수님 감사해요)" 같은 구체적인 이야기가 살아납니다. 30초 더 들여 상황을 알려 주면 결과가 달라집니다.</p>
+</div>
+<h2>한 번에 끝내지 마세요</h2>
+<div class="card pad">
+<p>클로드와는 대화합니다. 마법의 문장 여섯 개를 쓰세요.</p>
+<p>너무 길 때 "절반으로 줄여 줘" · 너무 딱딱할 때 "더 따뜻하게 바꿔 줘" · 마음에 안 들 때 "다른 버전 3개 더" · 어려울 때 "초등학생도 알게 쉽게" · 번역이 필요할 때 "쉬운 영어로 바꿔 줘" · 비밀 무기 "더 좋은 결과를 위해 나한테 필요한 질문을 해 줘"</p>
+</div>
+<h2>실습 · 사역 소개글 쓰기</h2>
+<div class="card pad">
+<p>괄호만 내 이야기로 바꾸세요. 마이크로 말해도 됩니다.</p>
+<p><b>누</b> 너는 따뜻한 글을 잘 쓰는 선교 편지 전문가야.<br>
+<b>상</b> 나는 우간다 [지역]에서 [몇 년]째 [사역]을 해. 요즘 기뻤던 일은 [한 가지]. 읽을 분들은 [50~70대 권사님].<br>
+<b>일</b> 내 사역 소개글을 써 줘.<br>
+<b>모</b> 7줄, 존댓말, 마지막에 기도제목 1개.</p>
+<p>최소 두 번은 고쳐 달라고 하세요. "더 따뜻하게 바꿔 줘", "절반으로 줄여 줘" 하고 처음 글과 고친 글을 비교해 보세요.</p>
+</div>
+</section>
 </main>
 
 <div id="pv" role="dialog" aria-label="사진 보기">
@@ -450,7 +480,7 @@ footer b{color:var(--lake)}
 function show(k){
   
   if(k==='qa' && typeof qLoad==='function') setTimeout(qLoad,0);
-  ['apply','photo','material','qa'].forEach(function(x){
+  ['apply','photo','material','nusang','qa'].forEach(function(x){
     document.getElementById('sec-'+x).style.display=x===k?'block':'none';
     document.getElementById('tab-'+x).className=x===k?'on':'';
   });
