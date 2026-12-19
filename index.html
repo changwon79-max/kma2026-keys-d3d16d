@@ -975,12 +975,6 @@ async function aPost(){
   if(r.ok){msg.textContent='신청됐습니다. 초대 메일을 보내 드리겠습니다.';
     ['a-name','a-team','a-teamid','a-email','a-phone','a-note'].forEach(id=>document.getElementById(id).value='');
     aLoad();
-function showMat(k){
-  ['day1','day2'].forEach(x=>{
-    document.getElementById('mat-'+x).style.display=x===k?'block':'none';
-    document.getElementById('subtab-'+x).className=x===k?'on':'';
-  });
-}
 }
   else msg.textContent='신청에 실패했습니다.';
 }
