@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b2a3d">
-<title>2026 한선협수련회 · 승리하는 믿음</title>
+<title>한선협 AI 클로드 신청 · all.ug</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -236,116 +236,50 @@ footer b{color:var(--lake)}
 <header class="hero">
   <div class="sun"></div>
   <div class="wrap">
-    <div class="eyebrow">2026 한선협 수련회</div>
-    <h1>승리하는 믿음</h1>
-    <p class="verse">무릇 하나님께로부터 난 자마다 세상을 이기느니라<b>(요한1서 5:4-5)</b></p>
+    <div class="eyebrow">한인 선교사 협회 (KMA)</div>
+    <h1>AI 클로드 신청</h1>
+    <p class="verse">팀 이름으로 신청해 드립니다</p>
     <div class="now" id="now"></div>
   </div>
 </header>
 
 <nav><div class="wrap">
-<button id="tab-notice" class="on" onclick="show('notice')">공지</button>
-<button id="tab-program" onclick="show('program')">프로그램</button>
-<button id="tab-photo" onclick="show('photo')">사진</button>
-<button id="tab-youth" onclick="show('youth')">청소년</button>
-<button id="tab-rooms" onclick="show('rooms')">참석자</button>
-<button id="tab-hotel" onclick="show('hotel')">안내도</button>
-<button id="tab-embassy" onclick="show('embassy')">대사관</button>
+<button id="tab-apply" class="on" onclick="show('apply')">클로드 신청</button>
+<button id="tab-photo" onclick="show('photo')">사진첩</button>
+<button id="tab-qa" onclick="show('qa')">질의응답</button>
 </div></nav>
 
 <main class="wrap">
-
-<section id="sec-notice">
-  <h2>오시는 길</h2>
-  <div class="card">
-    <img src="map.jpg" alt="호텔 약도" class="mapimg" onclick="zoom()">
-    <div class="pad">
-      <ol class="steps">
-        <li><b>1번 메인 게이트</b>를 지나</li>
-        <li><b>12번 건물 뒷편 주차장</b>에 주차하시고</li>
-        <li>짐은 차에 두시고 <b>9번 컨퍼런스 장소</b>로 오시면 됩니다.</li>
-      </ol>
-      <p class="muted" style="font-size:13px;margin:8px 0 0">지도를 누르면 크게 볼 수 있어요.</p>
-    </div>
+<section id="sec-apply">
+  <h2>클로드(Claude)란?</h2>
+  <div class="card pad">
+    <p>클로드는 Anthropic이 만든 AI 비서입니다. 설교·강의 준비, 문서 작성과 번역, 자료 정리, 홈페이지·프로그램 제작까지 사역의 많은 일을 도와줍니다. 한국어로 편하게 대화하듯 쓰면 됩니다.</p>
+    <p><b>우리가 사용하게 될 버전</b>은 <b>Claude Team(팀 요금제)</b>입니다. 개인용 Pro와 같은 최신 모델을 쓰면서, 팀 단위로 관리되는 버전입니다. 원래 가격은 1인당 월 $25이지만, 비영리 단체 할인으로 <b>1인당 월 $3</b>에 사용할 수 있습니다. 한선협이 팀 이름으로 신청해 드리니, 아래 신청란에 적어 주시면 초대 메일을 보내 드립니다.</p>
   </div>
-
-  <h2>알림판</h2>
+  <h2>신청란</h2>
   <div class="card pad">
     <div class="form">
       <div class="row">
-        <input type="text" id="adname" maxlength="30" placeholder="이름" style="flex:0 0 32%">
-        <input type="text" id="adtext" maxlength="300" placeholder="나누고 싶은 소식을 적어주세요">
+        <input type="text" id="a-name" maxlength="30" placeholder="이름">
+        <input type="text" id="a-team" maxlength="60" placeholder="소속 팀·교회">
       </div>
-      <button class="btn" onclick="postAd()">올리기</button>
-      <span id="admsg" class="msg"></span>
+      <div class="row">
+        <input type="email" id="a-email" maxlength="120" placeholder="이메일 (초대 받을 주소)">
+        <input type="tel" id="a-phone" maxlength="40" placeholder="전화번호">
+      </div>
+      <textarea id="a-note" maxlength="500" rows="2" placeholder="남기고 싶은 말 (선택)"></textarea>
+      <button class="btn" onclick="aPost()">신청하기</button>
+      <span id="a-msg" class="msg"></span>
     </div>
   </div>
-  <div id="adlist" style="margin-top:14px"></div>
-
-  <div id="recentwrap" style="display:none">
-    <h2 style="justify-content:space-between"><span>최근 사진</span><a href="#" onclick="show('photo');return false" class="more">전체 보기 ›</a></h2>
-    <div id="recent"></div>
-  </div>
+  <h2>신청하신 분</h2>
+  <div id="a-list"></div>
 </section>
 
-<section id="sec-program" style="display:none">
-  <h2>프로그램</h2>
-  <div class="days" id="days"></div>
-  <ul class="tl" id="tl"></ul>
-</section>
 
-<section id="sec-youth" style="display:none">
-  <h2>청소년 톡방 💬</h2>
-  <div class="ybox">
-    <p class="yhead">우리끼리 한마디!</p>
-    <p class="ysub">인사, 같이 놀 사람, 수영장 모임… 자유롭게 남겨요. 서로 예쁜 말로 해요 🙂</p>
-    <div class="ychat" id="ychat"><p class="yempty">불러오는 중...</p></div>
-    <div class="yform">
-      <input type="text" id="yname" maxlength="20" placeholder="이름" style="flex:0 0 26%">
-      <input type="text" id="ytext" maxlength="300" placeholder="메시지" style="flex:1" onkeydown="if(event.key==='Enter')yPost()">
-      <button onclick="yPost()">보내기</button>
-    </div>
-    <div class="ymsgline" id="ymsg"></div>
-  </div>
 
-  <h2>청소년 방배정</h2>
-  <div class="rooms">
-    <div class="room"><h3>915호</h3><p>정서희(17세)<br>김단비(17세)<br>허유진(16세)</p></div>
-    <div class="room"><h3>916호</h3><p>이예림(14세)<br>박주은(12세)<br>배다혜(11세)</p></div>
-    <div class="room"><h3>917호</h3><p>김진강(24세)<br>박요엘(13세)<br>여은목(12세)</p></div>
-    <div class="room"><h3>918호</h3><p>홍이준(16세)<br>홍이음(13세)<br>홍이완(12세)</p></div>
-    <div class="room"><h3>919호</h3><p>정재하(15세)<br>정루하(12세)<br>이예준(15세)</p></div>
-    <div class="room"><h3>920호</h3><p>박성환(14세)<br>박성준(12세)<br>김시온(12세)</p></div>
-  </div>
 
-  <h2>청소년 프로그램</h2>
-  <div class="card pad yday">
-    <h3>12월 17일 (목)</h3>
-    <div class="yslot"><time>14:30–18:00</time><div class="what"><em>3시간 30분</em>
-      <ul><li>자기소개</li><li>야외 게임 (1시간): 미니 올림픽</li><li>수영 (2시간–2시간 30분)</li></ul></div></div>
-    <div class="yslot"><time>19:30–21:30</time><div class="what">저녁집회 <em>(2시간)</em>
-      <ul><li>말씀 간단히: 예수님 탄생</li><li>실내활동: 트리 만들기</li></ul></div></div>
-  </div>
-  <div class="card pad yday">
-    <h3>12월 18일 (금)</h3>
-    <div class="yslot"><time>08:30–12:30</time><div class="what"><em>4시간</em>
-      <ul><li>수영 2 (2시간–2시간 30분)</li><li>야외 게임 (1시간): 미니 올림픽</li></ul></div></div>
-    <div class="yslot"><time>19:30–21:30</time><div class="what">저녁집회 <em>(2시간)</em>
-      <ul><li>말씀 간단히: 사람을 낚는 어부가 되게 하리라</li><li>실내활동: 사람을 낚는 어부 만들기</li></ul></div></div>
-  </div>
-  <div class="card pad yday">
-    <h3>12월 19일 (토)</h3>
-    <div class="yslot"><time>08:30–10:30</time><div class="what"><em>2시간</em>
-      <ul><li>실내: 블레싱카드 만들기, 후원편지 쓰기</li></ul></div></div>
-  </div>
-</section>
 
-<section id="sec-hotel" style="display:none">
-  <h2>호텔 안내도</h2>
-  <div class="card"><img src="map.jpg" alt="Speke Resort 배치도" class="mapimg" onclick="zoom()"></div>
-  <input type="text" class="search" id="q" placeholder="🔎 번호나 이름으로 찾기 (예: 수영장, 21)" oninput="filterPlaces()">
-  <div class="card"><ul class="places" id="places"></ul></div>
-</section>
 
 <section id="sec-photo" style="display:none">
   <h2 style="flex-wrap:wrap">사진 나눔<small style="font-size:13px;font-weight:600;color:#b4232c">(홈페이지와 사진은 12월 26일까지만 운영합니다.)</small></h2>
@@ -361,26 +295,21 @@ footer b{color:var(--lake)}
   <div id="gallery"></div>
 </section>
 
-<section id="sec-rooms" style="display:none">
-<h2>내 방 찾기</h2>
-<input type="text" id="who" placeholder="🔎 이름을 입력하세요 (예: 이창원)" oninput="findPerson()" autocomplete="off">
-<div id="whores"></div>
-<div class="subnav"><button id="subtab-rooms" onclick="showSub('rooms')">방배정</button><button id="subtab-region" onclick="showSub('region')">지역</button><button id="subtab-age" onclick="showSub('age')">나이</button><button id="subtab-ministry" onclick="showSub('ministry')">사역</button></div><div id="sub-rooms" style="display:block"><h2>방배정</h2><table><tr><td style='white-space:nowrap'><b>707</b></td><td>박나리매, 천보린</td></tr><tr><td style='white-space:nowrap'><b>708</b></td><td>김정순, 송영옥</td></tr><tr><td style='white-space:nowrap'><b>711</b></td><td>고광영, 김남효</td></tr><tr><td style='white-space:nowrap'><b>712</b></td><td>하재혁, 여지현</td></tr><tr><td style='white-space:nowrap'><b>714</b></td><td>신동헌, 신지아, 신지오</td></tr><tr><td style='white-space:nowrap'><b>715</b></td><td>박예승, 리디아</td></tr><tr><td style='white-space:nowrap'><b>716</b></td><td>공기은, 백유진</td></tr><tr><td style='white-space:nowrap'><b>717</b></td><td>박영찬, 한애란, 박성현</td></tr><tr><td style='white-space:nowrap'><b>718</b></td><td>전준찬, 한윤자, 유시은</td></tr><tr><td style='white-space:nowrap'><b>719</b></td><td>박은제, 강병현</td></tr><tr><td style='white-space:nowrap'><b>720</b></td><td>김순옥, 이명현</td></tr><tr><td style='white-space:nowrap'><b>721</b></td><td>유형렬, 이민자, 유은호</td></tr><tr><td style='white-space:nowrap'><b>722</b></td><td>노지연, 하혜빈, 하민준</td></tr><tr><td style='white-space:nowrap'><b>723</b></td><td>김은실, 신경진</td></tr><tr><td style='white-space:nowrap'><b>801</b></td><td>최선, 여은솔, 여은찬</td></tr><tr><td style='white-space:nowrap'><b>802</b></td><td>유정상, 전현명, 유수호</td></tr><tr><td style='white-space:nowrap'><b>803</b></td><td>임기훈, 손실라, 임기쁨</td></tr><tr><td style='white-space:nowrap'><b>804</b></td><td>이인희, 김희진, 이찬희</td></tr><tr><td style='white-space:nowrap'><b>808</b></td><td>권영욱, 최성임</td></tr><tr><td style='white-space:nowrap'><b>809</b></td><td>제종환, 신숙화</td></tr><tr><td style='white-space:nowrap'><b>810</b></td><td>박민수, 이순영</td></tr><tr><td style='white-space:nowrap'><b>811</b></td><td>이상덕, 권민주</td></tr><tr><td style='white-space:nowrap'><b>812</b></td><td>우한나, 정주하</td></tr><tr><td style='white-space:nowrap'><b>813</b></td><td>배정규, 김민지, 배다은</td></tr><tr><td style='white-space:nowrap'><b>814</b></td><td>김일석, 이애수</td></tr><tr><td style='white-space:nowrap'><b>815</b></td><td>차재국, 손하은, 차은호</td></tr><tr><td style='white-space:nowrap'><b>817</b></td><td>채수범, 고미향</td></tr><tr><td style='white-space:nowrap'><b>818</b></td><td>박병덕, 최미희</td></tr><tr><td style='white-space:nowrap'><b>819</b></td><td>홍성남, 김명선</td></tr><tr><td style='white-space:nowrap'><b>823</b></td><td>이상철, 고유덕</td></tr><tr><td style='white-space:nowrap'><b>824</b></td><td>김동국, 김문숙</td></tr><tr><td style='white-space:nowrap'><b>901</b></td><td>김종일, 김희영</td></tr><tr><td style='white-space:nowrap'><b>902</b></td><td>박지훈, 이채민</td></tr><tr><td style='white-space:nowrap'><b>903</b></td><td>홍세기, 강학봉</td></tr><tr><td style='white-space:nowrap'><b>904</b></td><td>김의환, 이경실</td></tr><tr><td style='white-space:nowrap'><b>905</b></td><td>김신환, 이외숙</td></tr><tr><td style='white-space:nowrap'><b>907</b></td><td>오성욱, 김계숙</td></tr><tr><td style='white-space:nowrap'><b>908</b></td><td>최남오, 조은자</td></tr><tr><td style='white-space:nowrap'><b>909</b></td><td>김세현, 노미정</td></tr><tr><td style='white-space:nowrap'><b>910</b></td><td>정준희, 김혜선</td></tr><tr><td style='white-space:nowrap'><b>911</b></td><td>김원희, 김회숙</td></tr><tr><td style='white-space:nowrap'><b>912</b></td><td>이준원, 오미선</td></tr><tr><td style='white-space:nowrap'><b>913</b></td><td>박희준, 김미경</td></tr><tr><td style='white-space:nowrap'><b>914</b></td><td>김두평, 백에스더</td></tr><tr><td style='white-space:nowrap'><b>703</b></td><td>이명시, 김순종</td></tr><tr><td style='white-space:nowrap'><b>704</b></td><td>김훈기, 전세계</td></tr><tr><td style='white-space:nowrap'><b>705</b></td><td>박종만, 손숙례</td></tr><tr><td style='white-space:nowrap'><b>710</b></td><td>이창원, 박신화</td></tr><tr><td style='white-space:nowrap'><b>906</b></td><td>김은희, 앤드류</td></tr><tr><td style='white-space:nowrap'><b>706</b></td><td>허정도, 강정신</td></tr><tr><td style='white-space:nowrap'><b>Rd.36</b></td><td>손종원, 사모님</td></tr></table><h2>청소년부 방배정</h2><table><tr><td style='white-space:nowrap'><b>915</b></td><td>정서희(17세), 김단비(17세), 허유진(16세)</td></tr><tr><td style='white-space:nowrap'><b>916</b></td><td>이예림(14세), 박주은(12세), 배다혜(11세)</td></tr><tr><td style='white-space:nowrap'><b>917</b></td><td>김진강(24세), 박요엘(13세), 여은목(12세)</td></tr><tr><td style='white-space:nowrap'><b>918</b></td><td>홍이준(16세), 홍이음(13세), 홍이완(12세)</td></tr><tr><td style='white-space:nowrap'><b>919</b></td><td>정재하(15세), 정루하(12세), 이예준(15세)</td></tr><tr><td style='white-space:nowrap'><b>920</b></td><td>박성환(14세), 박성준(12세), 김시온(12세)</td></tr><tr><td style='white-space:nowrap'><b>Rs.52</b></td><td>한광일</td></tr><tr><td style='white-space:nowrap'><b>Rs.53</b></td><td>양성길</td></tr></table></div><div id="sub-region" style="display:none"><table><tr><td style='white-space:nowrap'><b>수도</b></td><td>김훈기(캄팔라), 김두평(캄팔라), 백에스더(캄팔라), 오성욱(루보와(한인교회)), 김계숙(루보와(한인교회)), 천보린(지부티), 박영찬(캄팔라/포트포탈), 한애란(캄팔라/포트포탈), 김남효(캄팔라), 전준찬(캄팔라), 한윤자(캄팔라), 노지연(NAKAWUKA), 하재혁(NAKAWUKA), 여지현(RCMS(키시굴라)), 최선(RCMS(키시굴라)), 임기훈(카불렝가), 손실라(카불렝가)</td></tr><tr><td style='white-space:nowrap'><b>중부</b></td><td>이명시(나무란다), 허정도(ANTS(브웨렝가)), 강정신(ANTS(브웨렝가)), 정준희(ANTS(브웨렝가)), 김혜선(ANTS(브웨렝가)), 이준원(ANTS), 오미선(ANTS), 권영욱(무코노), 최성임(무코노), 제종환(마사카), 신숙화(마사카), 이상덕(진자), 권민주(진자), 우한나(RTC(카탈레)), 김일석(루가지, 캄팔라), 이애수(루가지, 캄팔라), 채수범(나무란다(현지학교)), 고미향(나무란다(현지학교)), 박병덕(RTC(카탈레)), 최미희(RTC(카탈레)), 유정상(RTC(카탈레), Mission to Every Nation), 전현명(RTC(카탈레), Mission to Every Nation), 유형렬(RTC(카탈레)), 이민자(RTC(카탈레))</td></tr><tr><td style='white-space:nowrap'><b>동부</b></td><td>박종만(캅쵸라), 손숙례(캅쵸라), 이창원(소로티), 박신화(소로티), 신동헌(이강가), 최남오(마유게), 조은자(마유게), 김원희(소로티), 김회숙(소로티), 박희준(쿠미), 김미경(쿠미), 김순옥(쿠미), 이명현(쿠미), 김은실(음발레), 신경진(음발레), 박민수(무코노 / 부시아), 이순영(무코노 / 부시아), 차재국(아무리아), 손하은(아무리아), 홍성남(진자), 김명선(진자), 이상철(소로티), 고유덕(소로티), 김동국(소로티), 김문숙(소로티), 홍세기(쿠미(쿠미대학교)), 강학봉(쿠미(쿠미대학교)), 김의환(쿠미(쿠미대학교)), 이경실(쿠미(쿠미대학교)), 이인희(쿠미(쿠미대학교)), 김희진(쿠미(쿠미대학교))</td></tr><tr><td style='white-space:nowrap'><b>서부</b></td><td>김신환(음바라라), 이외숙(음바라라), 김순종(부주코)</td></tr><tr><td style='white-space:nowrap'><b>북부</b></td><td>김세현(리라), 노미정(리라), 박나리매(아주마니 난민촌), 고광영(글루), 김은희(윰베), 앤드류(윰베)</td></tr></table></div><div id="sub-age" style="display:none"><table><tr><td style='white-space:nowrap'><b>20대</b></td><td>박예승, 공기은, 백유진, 김진강(24세), 리디아, 강병현</td></tr><tr><td style='white-space:nowrap'><b>30대</b></td><td>차재국, 손하은, 박은제, 김민지, 하재혁, 임기훈</td></tr><tr><td style='white-space:nowrap'><b>40대</b></td><td>전현명, 최선, 박신화, 여지현, 손실라, 우한나, 유정상, 박나리매, 한애란, 노지연, 고광영, 이창원, 신동헌, 배정규, 천보린, 박영찬, 이채민</td></tr><tr><td style='white-space:nowrap'><b>50대</b></td><td>박지훈, 강정신, 김희진, 허정도, 정준희, 박민수, 이인희, 김혜선, 최미희, 이순영, 이애수, 김명선, 전세계, 김일석, 김은희, 김계숙, 이명현, 송영옥, 신숙화, 고미향, 홍성남, 이외숙, 오성욱, 김은실, 최성임, 조은자, 박병덕, 김신환, 김순종, 앤드류, 노미정</td></tr><tr><td style='white-space:nowrap'><b>60대</b></td><td>김훈기, 제종환, 김종일, 김희영, 김정순, 김남효, 고유덕, 백에스더, 최남오, 이상덕, 권민주, 채수범, 김문숙, 김두평, 한광일, 손숙례, 오미선, 한윤자, 이민자, 양성길, 김세현, 박희준, 권영욱, 전준찬, 김원희, 이준원, 김미경, 유형렬, 이상철, 김동국, 홍세기, 김회숙, 신경진, 사모님, 강학봉</td></tr><tr><td style='white-space:nowrap'><b>70대</b></td><td>박종만, 김순옥, 손종원, 이경실, 김의환, 이명시</td></tr></table></div><div id="sub-ministry" style="display:none"><table><tr><td style='white-space:nowrap'><b>목회·교회개척</b></td><td>김순종, 박종만, 손숙례, 이창원, 박신화, 김은희, 오성욱, 김계숙, 신동헌, 최남오, 조은자, 박희준, 김미경, 김은실, 신경진, 권영욱, 최성임, 이상덕, 권민주, 김일석, 이애수, 박영찬, 한애란, 차재국, 손하은, 노지연, 하재혁</td></tr><tr><td style='white-space:nowrap'><b>목회자 훈련·양성</b></td><td>김은희, 신동헌, 박희준, 김미경, 신경진, 신숙화, 이상덕, 권민주, 김일석, 이애수, 노지연, 하재혁</td></tr><tr><td style='white-space:nowrap'><b>교육(유·초등)</b></td><td>이명시, 박종만, 손숙례, 이창원, 박신화, 김은희, 허정도, 강정신, 김순옥, 김은실, 김일석, 이애수, 박영찬, 한애란, 채수범, 고미향, 이민자, 이상철, 고유덕, 여지현, 최선, 김동국, 김문숙</td></tr><tr><td style='white-space:nowrap'><b>교육(대학·신학)</b></td><td>김신환, 이외숙, 김세현, 노미정, 허정도, 강정신, 정준희, 김혜선, 이준원, 오미선, 이상덕, 권민주, 우한나, 박병덕, 최미희, 전준찬, 한윤자, 유정상, 전현명, 이민자, 이상철, 고유덕, 노지연, 하재혁, 홍세기, 강학봉, 김의환, 이경실, 이인희, 김희진</td></tr><tr><td style='white-space:nowrap'><b>어린이·청소년·여성</b></td><td>권영욱, 최성임, 이상덕, 권민주, 고광영, 임기훈, 손실라</td></tr><tr><td style='white-space:nowrap'><b>지역개발·NGO</b></td><td>김신환, 이외숙, 박종만, 손숙례, 최남오, 조은자, 이준원, 오미선, 이명현, 차재국, 손하은, 임기훈, 손실라</td></tr><tr><td style='white-space:nowrap'><b>스포츠</b></td><td>김훈기, 홍성남, 김명선</td></tr><tr><td style='white-space:nowrap'><b>장애인</b></td><td>박민수, 이순영</td></tr><tr><td style='white-space:nowrap'><b>난민</b></td><td>박나리매, 고광영, 김두평, 백에스더</td></tr><tr><td style='white-space:nowrap'><b>음악</b></td><td>김원희, 김회숙</td></tr><tr><td style='white-space:nowrap'><b>기타</b></td><td>전세계, 앤드류, 천보린, 김정순, 송영옥, 제종환, 배정규, 김민지, 김남효, 유형렬, 손종원, 사모님, 김종일, 김희영, 박지훈, 이채민, 박예승, 리디아, 공기은, 백유진, 박은제, 강병현, 한광일, 양성길, 김진강(24세)</td></tr></table></div></section>
 
-<section id="sec-embassy" style="display:none">
-  <h2>대사관 건의사항</h2>
+
+<section id="sec-qa" style="display:none">
+  <h2>질의응답</h2>
   <div class="card pad">
     <div class="form">
       <div class="row">
-        <input type="text" id="e-name" maxlength="30" placeholder="이름" style="flex:0 0 32%">
-        <label style="white-space:nowrap;align-self:center"><input type="checkbox" id="e-anon" onchange="eAnon()"> 익명</label>
+        <input type="text" id="q-name" maxlength="30" placeholder="이름" style="flex:0 0 32%">
       </div>
-      <textarea id="e-text" maxlength="1000" rows="3" placeholder="대사관에 건의하고 싶은 내용을 적어주세요"></textarea>
-      <button class="btn" onclick="ePost()">올리기</button>
-      <span id="e-msg" class="msg"></span>
+      <textarea id="q-text" maxlength="1000" rows="3" placeholder="궁금한 점을 적어주세요"></textarea>
+      <button class="btn" onclick="qPost()">올리기</button>
+      <span id="q-msg" class="msg"></span>
     </div>
   </div>
-  <div id="e-list" style="margin-top:14px"></div>
+  <div id="q-list" style="margin-top:14px"></div>
 </section>
 </main>
 
@@ -399,9 +328,9 @@ footer b{color:var(--lake)}
 <script>
 /* ---------- Tabs ---------- */
 function show(k){
-  if(k==='youth' && typeof yLoad==='function') setTimeout(yLoad,0);
-  if(k==='embassy' && typeof eLoad==='function') setTimeout(eLoad,0);
-  ['notice','program','youth','hotel','photo','rooms','embassy'].forEach(function(x){
+  
+  if(k==='qa' && typeof qLoad==='function') setTimeout(qLoad,0);
+  ['apply','photo','qa'].forEach(function(x){
     document.getElementById('sec-'+x).style.display=x===k?'block':'none';
     document.getElementById('tab-'+x).className=x===k?'on':'';
   });
@@ -870,7 +799,76 @@ async function eDel(i){
   if(r.ok)eLoad();else msg.textContent='삭제할 수 없습니다.';
 }
 
-initProgram();
+
+const APPLY_API="https://keys-api.team.ug/apply";
+const QA_API="https://keys-api.team.ug/qa";
+async function aLoad(){
+  try{const items=await (await fetch(APPLY_API)).json();
+    document.getElementById('a-list').innerHTML=items.length?items.map(a=>
+      '<div class="post"><b>'+esc(a.name)+'</b>'+(a.team?' <span class="muted">'+esc(a.team)+'</span>':'')
+      +(a.at?'<span class="pwhen">'+adWhen({at:a.at})+'</span>':'')+'</div>').join('')
+      :'<p class="muted" style="text-align:center">아직 신청하신 분이 없습니다.</p>';
+  }catch(e){}
+}
+async function aPost(){
+  const name=document.getElementById('a-name').value.trim();
+  const team=document.getElementById('a-team').value.trim();
+  const email=document.getElementById('a-email').value.trim();
+  const phone=document.getElementById('a-phone').value.trim();
+  const note=document.getElementById('a-note').value.trim();
+  const msg=document.getElementById('a-msg');
+  if(!name){msg.textContent='이름을 적어주세요.';return;}
+  if(!email){msg.textContent='초대 받을 이메일을 적어주세요.';return;}
+  const r=await fetch(APPLY_API,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({name,team,email,phone,note})});
+  if(r.ok){msg.textContent='신청됐습니다. 초대 메일을 보내 드리겠습니다.';
+    ['a-name','a-team','a-email','a-phone','a-note'].forEach(id=>document.getElementById(id).value='');
+    aLoad();}
+  else msg.textContent='신청에 실패했습니다.';
+}
+let QITEMS=[];
+async function qLoad(){
+  try{const items=await (await fetch(QA_API)).json();
+    QITEMS=items;
+    document.getElementById('q-list').innerHTML=items.length?items.map((a,i)=>
+      '<div class="post" id="qpost'+i+'"><b>'+esc(a.name)+'</b>'
+      +(a.at?'<span class="pwhen">'+adWhen({at:a.at})+'</span>':'')
+      +'<div class="txt">'+esc(a.text)+'</div>'
+      +'<button class="del" onclick="qAskDel('+i+')" aria-label="삭제">✕</button>'
+      +'<div class="delbox"><input type="password" inputmode="numeric" placeholder="삭제 암호" onkeydown="if(event.key===\'Enter\')qDel('+i+')">'
+      +'<button onclick="qDel('+i+')">삭제</button><button class="cancel" onclick="qAskDel('+i+',true)">취소</button></div>'
+      +'<div class="delmsg"></div></div>').join('')
+      :'<p class="muted" style="text-align:center">아직 질문이 없습니다. 첫 질문을 남겨주세요!</p>';
+  }catch(e){}
+}
+function qAskDel(i,close){
+  const box=document.querySelector('#qpost'+i+' .delbox');
+  box.classList.toggle('open',!close);
+  document.querySelector('#qpost'+i+' .delmsg').textContent='';
+  if(!close) box.querySelector('input').focus();
+}
+async function qPost(){
+  const name=document.getElementById('q-name').value.trim();
+  const text=document.getElementById('q-text').value.trim();
+  const msg=document.getElementById('q-msg');
+  if(!name){msg.textContent='이름을 적어주세요.';return;}
+  if(!text){msg.textContent='질문을 적어주세요.';return;}
+  const r=await fetch(QA_API,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({name,text})});
+  if(r.ok){document.getElementById('q-text').value='';msg.textContent='올라갔습니다.';qLoad();}
+  else msg.textContent='올리기에 실패했습니다.';
+}
+async function qDel(i){
+  const a=QITEMS[i], el=document.getElementById('qpost'+i);
+  const pw=el.querySelector('.delbox input').value.trim(), msg=el.querySelector('.delmsg');
+  if(!pw){msg.textContent='암호를 넣어주세요.';return;}
+  const r=await fetch(QA_API+'/'+encodeURIComponent(a.id),{method:'DELETE',
+    headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw})});
+  if(r.ok)qLoad();else msg.textContent='삭제할 수 없습니다.';
+}
+aLoad();
+
+
 filterPlaces();
 enhanceRooms();
 loadAds();
@@ -878,6 +876,6 @@ loadGallery();
 loadLikes();
 resumeQueue();
 yLoad();
-setInterval(()=>{ if(document.getElementById('sec-youth').style.display!=='none' && !document.hidden) yLoad(); },15000);
-setInterval(()=>{ if(document.getElementById('sec-program').style.display!=='none') renderProgram(); },60000);
+
+
 </script></body></html>
