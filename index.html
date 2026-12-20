@@ -302,7 +302,7 @@ footer b{color:var(--lake)}
   <div class="card pad">
     <div class="form">
       <input type="text" id="a-name" maxlength="30" placeholder="이름 *" autocomplete="name">
-      <input type="email" id="a-email" maxlength="120" placeholder="이메일 * (초대 받을 주소)" autocomplete="email" inputmode="email">
+      <input type="email" id="a-email" maxlength="120" placeholder="이메일 * (현재 사용하는 메일)" autocomplete="email" inputmode="email">
       <input type="tel" id="a-phone" maxlength="40" placeholder="전화번호 * (입금 확인용)" autocomplete="tel" inputmode="tel">
       <input type="text" id="a-team" maxlength="60" placeholder="지역 (예: 캄팔라)">
       <input type="text" id="a-teamid" maxlength="60" placeholder="희망 팀 아이디 (예: hong@team.ug)" autocapitalize="off">
@@ -739,7 +739,7 @@ async function aPost(){
   const note=document.getElementById('a-note').value.trim();
   const msg=document.getElementById('a-msg');
   if(!name){msg.textContent='이름을 적어주세요.';return;}
-  if(!email){msg.textContent='초대 받을 이메일을 적어주세요.';return;}
+  if(!email){msg.textContent='현재 사용하는 이메일을 적어주세요.';return;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='이메일 주소를 다시 확인해 주세요.';return;}
   if(!phone){msg.textContent='전화번호를 적어주세요. (입금 확인용)';return;}
   const btn=document.getElementById('a-btn'); btn.disabled=true; msg.textContent='신청하는 중...';
