@@ -152,6 +152,8 @@ ol.steps.card{margin:0}
 .momo b{font-size:18px;letter-spacing:.03em;color:var(--ink);font-variant-numeric:tabular-nums}
 .momo small{display:block;font-size:12.5px;color:var(--muted)}
 .momo button{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:10px;padding:8px 12px;background:var(--navy);color:#fff;cursor:pointer;white-space:nowrap}
+.inapp{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff7e0;border:1px solid #f0dcae;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13.5px}
+.inapp a{flex:0 0 auto;font-weight:800;color:#fff;background:var(--navy);text-decoration:none;border-radius:10px;padding:8px 10px;font-size:13px}
 /* Video folder */
 .video{margin-top:14px;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;border-left:4px solid var(--teal)}
 .vhead{display:flex;gap:10px;align-items:flex-start}
@@ -340,6 +342,10 @@ footer b{color:var(--lake)}
 
 <section id="sec-photo" style="display:none">
   <h2 style="flex-wrap:wrap">사진 나눔<small style="font-size:13px;font-weight:600;color:#b4232c">(홈페이지와 사진은 12월 26일까지만 운영합니다.)</small></h2>
+  <div class="inapp" id="inapp" style="display:none">
+    <span>카카오톡 안에서는 저장이 잘 안 될 수 있어요.</span>
+    <a id="extopen" href="#">다른 브라우저로 열기 ›</a>
+  </div>
   <div class="upload">
     <div style="font-size:34px">📷</div>
     <strong style="color:var(--lake)">수련회 사진을 올려주세요</strong>
@@ -661,7 +667,8 @@ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==
 /* 원본 다운로드: Google 스크립트에서 원본 파일을 받아 바로 저장 (계정 선택 창 없음) */
 async function downloadOriginal(){
   const id=PHOTOS[pvi]; if(!id) return;
-  if(VIDS.has(id)){ window.open(original(id),'_blank','noopener'); return; }   // 영상은 커서 드라이브에서 바로 받기
+  if(VIDS.has(id)){ if(IN_APP) plainDownload(directDL(id)); else window.open(original(id),'_blank','noopener'); return; }   // 영상은 커서 드라이브에서 바로 받기
+  if(IN_APP){ plainDownload(directDL(id)); return; }   // 앱 안 브라우저: 일반 파일 주소로 받기
   const btn=document.getElementById('pvdl'), label=btn.textContent;
   btn.disabled=true; btn.textContent='받는 중...';
   try{
@@ -690,6 +697,12 @@ function setVid(url){   // iframe 주소를 바꾸면 뒤로가기 기록이 쌓
 const vidSrc=id=>'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview';
 const thumb=(id,w)=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+w;
 const original=id=>'https://drive.google.com/uc?export=download&id='+encodeURIComponent(id);
+const directDL=id=>'https://drive.usercontent.google.com/download?export=download&id='+encodeURIComponent(id);
+// 카카오톡·인스타·페이스북 등 앱 안 브라우저는 blob 다운로드를 못 함 ("지원하지 않는 파일 형식")
+const UA=navigator.userAgent||'';
+const IN_KAKAO=/KAKAOTALK/i.test(UA);
+const IN_APP=IN_KAKAO||/FBAN|FBAV|Instagram|Line\/|NAVER\(inapp|DaumApps|Band\//i.test(UA);
+function plainDownload(url){ const a=document.createElement('a'); a.href=url; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); }
 const pvW=()=>Math.min(2000,Math.round(Math.max(screen.width,screen.height)*(window.devicePixelRatio||1)));
 function showPV(){
   const id=PHOTOS[pvi], img=document.getElementById('pvimg'), isV=VIDS.has(id);
@@ -869,6 +882,15 @@ function copyMomo(btn){
   const done=()=>{btn.textContent='복사됨 ✓';setTimeout(()=>btn.textContent='번호 복사',1500);};
   try{ navigator.clipboard.writeText(num).then(done,()=>prompt('번호',num)); }catch(e){ prompt('번호',num); }
 }
+
+/* ---------- 앱 안 브라우저 안내 ---------- */
+(function(){
+  if(!IN_APP) return;
+  const box=document.getElementById('inapp'), a=document.getElementById('extopen');
+  box.style.display='flex';
+  if(IN_KAKAO){ a.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href.split('#')[0]+'#photo'); }
+  else { box.querySelector('span').textContent='앱 안 브라우저에서는 저장이 잘 안 될 수 있어요. 오른쪽 위 메뉴에서 "다른 브라우저로 열기"를 눌러 주세요.'; a.style.display='none'; }
+})();
 
 /* ---------- 시작 ---------- */
 (function(){ const h=(location.hash||'').slice(1); if(TABS.includes(h)) show(h); })();
