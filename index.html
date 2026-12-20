@@ -136,6 +136,30 @@ textarea{resize:vertical;min-height:48px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{font-size:14px;background:#f3efe6;border-radius:999px;padding:4px 10px}
 .chips span i{font-style:normal;color:var(--muted);font-size:12.5px;margin-left:3px}
+/* Apply */
+input[type=email],input[type=tel]{font:inherit;font-size:16px;width:100%;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fbfaf7;outline:none}
+input[type=email]:focus,input[type=tel]:focus{border-color:var(--teal);background:#fff;box-shadow:0 0 0 3px rgba(31,138,138,.15)}
+.btn:disabled{opacity:.6}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.pbox{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:12px 8px;text-align:center;line-height:1.3}
+.pbox small{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.pbox s{color:var(--muted);font-size:13.5px;white-space:nowrap}
+.pbox b{font-size:16px;color:var(--lake)}
+.pbox.hi{background:var(--lake)}.pbox.hi small{color:rgba(255,255,255,.75)}.pbox.hi b{color:#fff}
+.pbox.gold{background:linear-gradient(135deg,var(--gold),#c48a2a)}.pbox.gold small{color:rgba(255,255,255,.85)}.pbox.gold b{color:#fff}
+ol.steps.card{margin:0}
+.momo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;background:#fdf6e6;border:1px solid #f0dcae;border-radius:12px;padding:10px 12px}
+.momo b{font-size:18px;letter-spacing:.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.momo small{display:block;font-size:12.5px;color:var(--muted)}
+.momo button{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:10px;padding:8px 12px;background:var(--navy);color:#fff;cursor:pointer;white-space:nowrap}
+/* Accordion */
+details.acc{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden}
+details.acc summary{list-style:none;cursor:pointer;padding:14px 44px 14px 16px;font-weight:800;font-size:16px;position:relative}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary:after{content:"＋";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--teal);font-weight:700}
+details.acc[open] summary:after{content:"－"}
+details.acc[open] summary{border-bottom:1px solid var(--line)}
+details.acc .pad p:first-child{margin-top:0}
 /* Youth board */
 .ybox{background:linear-gradient(135deg,#1f8a8a,#12506b);border-radius:var(--r);padding:14px;box-shadow:var(--shadow)}
 .ybox .yhead{color:#fff;font-weight:800;font-size:16px;margin:0 0 2px}
@@ -236,14 +260,15 @@ footer b{color:var(--lake)}
 <header class="hero">
   <div class="sun"></div>
   <div class="wrap">
-        <h1>AI 클로드 활용</h1>
+    <div class="eyebrow">한선협 · AI 선교</div>
+    <h1>AI 클로드 활용</h1>
     <p class="verse">팀 이름으로 신청해 드립니다</p>
     <div class="now" id="now"></div>
   </div>
 </header>
 
 <nav><div class="wrap">
-<button id="tab-apply" class="on" onclick="show('apply')">클로드 신청</button>
+<button id="tab-apply" class="on" onclick="show('apply')">신청</button>
 <button id="tab-photo" onclick="show('photo')">사진첩</button>
 <button id="tab-material" onclick="show('material')">특강 자료</button>
 <button id="tab-nusang" onclick="show('nusang')">누상일모</button>
@@ -254,23 +279,35 @@ footer b{color:var(--lake)}
 <section id="sec-apply">
   <h2>클로드(Claude)란?</h2>
   <div class="card pad">
-    <p>클로드는 Anthropic이 만든 AI 비서입니다. 설교·강의 준비, 문서 작성과 번역, 자료 정리, 홈페이지·프로그램 제작까지 사역의 많은 일을 도와줍니다. 한국어로 편하게 대화하듯 쓰면 됩니다.</p>
-    <p><b>우리가 사용하게 될 버전</b>은 <b>Claude Team(팀 요금제)</b>입니다. 개인용 Pro와 같은 최신 모델을 쓰면서, 팀 단위로 관리되는 버전입니다. 원래 가격은 1인당 월 $25이지만, 비영리 단체 할인으로 <b>1인당 월 $2.5</b>에 사용할 수 있습니다. 환율 변동을 고려해 <b>4개월 50,000실링</b>을 모바일 머니로 받겠습니다.</p><p><b>신청 방법</b><br>1. 아래 신청란에 이름·이메일·전화번호와 희망 팀 아이디를 넣어 주세요.<br>2. 모바일 머니로 <b>50,000실링</b>을 보내 주세요. <b>078 438 0414 (Chang Won Lee)</b><br>3. 확인 후 초대 메일을 보내 드립니다.<br>혹시 1달만 사용하실 분은 따로 문의를 주시기 바랍니다.</p>
+    <p style="margin-top:0">클로드는 Anthropic이 만든 AI 비서입니다. 설교·강의 준비, 문서 작성과 번역, 자료 정리, 홈페이지·프로그램 제작까지 사역의 많은 일을 도와줍니다. 한국어로 편하게 대화하듯 쓰면 됩니다.</p>
+    <p style="margin-bottom:0"><b>우리가 사용하게 될 버전</b>은 <b>Claude Team(팀 요금제)</b>입니다. 개인용 Pro와 같은 최신 모델을 쓰면서, 팀 단위로 관리되는 버전입니다.</p>
   </div>
+
+  <div class="price">
+    <div class="pbox"><small>원래 가격</small><s>1인당 월 $25</s></div>
+    <div class="pbox hi"><small>비영리 할인</small><b>1인당 월 $2.5</b></div>
+    <div class="pbox gold"><small>4개월</small><b>50,000 UGX</b></div>
+  </div>
+  <p class="muted" style="font-size:13.5px;margin:6px 2px 0">환율 변동을 고려해 4개월 50,000실링을 모바일 머니로 받습니다. 1달만 사용하실 분은 따로 문의해 주세요.</p>
+
+  <h2>신청 방법</h2>
+  <ol class="steps card pad">
+    <li><b>아래 신청란</b>에 이름·이메일·전화번호와 희망 팀 아이디를 넣어 주세요.</li>
+    <li><b>모바일 머니로 50,000실링</b>을 보내 주세요.
+      <div class="momo"><div><b>078 438 0414</b><small>Chang Won Lee</small></div><button type="button" onclick="copyMomo(this)">번호 복사</button></div></li>
+    <li>확인 후 <b>초대 메일</b>을 보내 드립니다.</li>
+  </ol>
+
   <h2>신청란</h2>
   <div class="card pad">
     <div class="form">
-      <div class="row">
-        <input type="text" id="a-name" maxlength="30" placeholder="이름">
-        <input type="text" id="a-team" maxlength="60" placeholder="소속 팀·교회">
-        <input type="text" id="a-teamid" maxlength="60" placeholder="희망 팀 아이디 (예: hong@team.ug)">
-      </div>
-      <div class="row">
-        <input type="email" id="a-email" maxlength="120" placeholder="이메일 (초대 받을 주소)">
-        <input type="tel" id="a-phone" maxlength="40" placeholder="전화번호">
-      </div>
+      <input type="text" id="a-name" maxlength="30" placeholder="이름 *" autocomplete="name">
+      <input type="email" id="a-email" maxlength="120" placeholder="이메일 * (초대 받을 주소)" autocomplete="email" inputmode="email">
+      <input type="tel" id="a-phone" maxlength="40" placeholder="전화번호 * (입금 확인용)" autocomplete="tel" inputmode="tel">
+      <input type="text" id="a-team" maxlength="60" placeholder="소속 팀·교회">
+      <input type="text" id="a-teamid" maxlength="60" placeholder="희망 팀 아이디 (예: hong@team.ug)" autocapitalize="off">
       <textarea id="a-note" maxlength="500" rows="2" placeholder="남기고 싶은 말 (선택)"></textarea>
-      <button class="btn" onclick="aPost()">신청하기</button>
+      <button class="btn" id="a-btn" onclick="aPost()">신청하기</button>
       <span id="a-msg" class="msg"></span>
     </div>
   </div>
@@ -322,17 +359,17 @@ footer b{color:var(--lake)}
 <p>모세에게는 지팡이, 다윗에게는 물맷돌, 오늘 우리 손에는 스마트폰. 하나님께서는 모세의 지팡이를 사용하셨고 다윗의 물맷돌을 사용하셨습니다. 오늘 우리 손에 들려 있는 스마트폰과 인공지능도 하나님 나라를 확장하는 귀한 도구로 사용하실 수 있습니다. "세상을 이기는 승리는 우리의 믿음이니라" (요한일서 5:4-5)</p>
 </div>
 
-<div class="subnav"><button id="subtab-day1" class="on" onclick="showMat('day1')">1일차</button><button id="subtab-day2" onclick="showMat('day2')">2일차</button></div><div id="mat-day1"><h2>1일차 · AI는 지금 어디까지 왔나</h2>
-<div class="card pad">
+<div class="subnav"><button id="subtab-day1" class="on" onclick="showMat('day1')">1일차</button><button id="subtab-day2" onclick="showMat('day2')">2일차</button></div><div id="mat-day1"><details class="acc" open><summary>1일차 · AI는 지금 어디까지 왔나</summary>
+<div class="pad">
 <p><b>AI = 세상의 거의 모든 글을 읽은 아주 성실한 비서.</b> 24시간 일하고, 같은 질문을 백 번 해도 화내지 않습니다. 다만 가끔 아는 척 틀리므로 사장님이 반드시 검토합니다. AI는 비서, 선교사님은 사장님입니다.</p>
 <p><b>AI의 3단계 진화</b> — 1단계(2023) 말하는 AI: 질문하면 글로 답하는 똑똑한 상담원. 2단계(2024~25) 보고 듣는 AI: 사진을 보고 말을 듣고 그림과 영상을 만듭니다. 3단계(2026~) 일하는 AI(에이전트): 목표를 이해하고 계획을 세워 여러 단계의 일을 스스로 처리합니다. 단, 사람의 감독 아래에서입니다.</p>
 <p><b>스마트폰 한 대로 되는 6가지</b> — ① 사진 찍고 묻기(약 포장지, 작물 병, 영어 서류) ② 말로 시키기(타자가 어려운 분도 OK) ③ 통역(현지인과 실시간 대화) ④ 글쓰기(편지, 설교 개요, 보고서) ⑤ 디자인(포스터, 말씀 카드) ⑥ 영상(숏폼, 사역 소개 영상). 컴퓨터 없어도, 영어 못해도, 타자 못 쳐도 말만 할 줄 알면 됩니다.</p>
 <p><b>영어 서류, 사진 한 장이면 끝</b> — 영어 공문을 사진으로 찍고 "이 문서 핵심을 한국어 세 줄로 요약해 주고, 내가 해야 할 일과 마감일을 알려 줘"라고 부탁합니다. 비자, 학교, 관공서 서류를 혼자 끙끙대지 않아도 됩니다.</p>
 <p><b>대표 도구 지도</b> — 많이 알 필요 없습니다. 하나만 매일 쓰세요. 대화·글쓰기: ChatGPT·Gemini·Claude(3대 AI 비서, 하나만 골라도 충분). 자료 공부: NotebookLM(내 자료를 넣으면 요약, 퀴즈, 오디오 해설). 디자인: Canva(포스터, 말씀 카드, 주보). 영상: CapCut(숏폼 편집, 자동 자막). 통역: 각 AI 앱의 음성 모드.</p>
-</div>
+</div></details>
 
-<h2>1일차 · 선교 현장의 AI</h2>
-<div class="card pad">
+<details class="acc"><summary>1일차 · 선교 현장의 AI</summary>
+<div class="pad">
 <p><b>성경번역</b> — 아직 자기 언어로 성경을 읽지 못하는 언어가 약 3,300개, 번역 시작을 기다리는 언어가 541개입니다. AI를 활용하면 20~25년 걸리던 번역이 4~5년으로 줄 수 있다는 전망이 있습니다. 방식은 이렇습니다. ① 사람이 번역한 일부 성경으로 AI가 배우고 ② AI가 나머지 부분의 초안을 만들고 ③ 번역자와 현지 공동체가 검토하고 완성합니다. ChatGPT에 원문을 붙여 넣고 끝내는 방식이 아닙니다. Wycliffe가 전한 SIL 관계자의 말: "The core of Bible translation is still human." AI는 수고를 줄이고, 사람은 영혼을 만납니다.</p>
 <p>오지의 번역자도 WhatsApp 안의 번역 도우미 BT Servant로 묻고 답하며 작업을 점검합니다. 한국 선교사가 앞줄에 있습니다. GBT(Global Bible Translators) 장태호 선교사는 1980년대 중반부터 AI를 공부해 온 성경번역 컨설턴트로, 2024년 Scripture Forge에 AI 번역 초안 기능이 출시됐고 2025년에는 약 500개 프로젝트가 도입했거나 준비 중입니다. 원칙은 분명합니다. AI는 초안을 쓰는 도구, 최종 판단은 사람이 합니다. 성경 해석과 신학적 판단의 최종 권한은 사람에게 있고, 현지 번역자는 초안 작성자에서 검토자·편집자로 발전합니다. 가장 무서운 오류는 AI 번역이 자연스러워서 원문과 다른 뜻이 숨어 있어도 발견하기 어렵다는 점입니다. AI는 번역하고, 사람은 분별하며, 성령님께서 인도하십니다.</p>
 <p><b>우간다가 만든 AI, Sunflower</b> — 캄팔라의 비영리 AI 연구기관 Sunbird AI가 개발했습니다. 2025년 10월 우간다 언어 31개로 ICT부가 공식 공개했고, 2026년 9월 v2에서 아프리카 언어 67개, 음성인식 51개 언어로 넓어졌습니다. Luganda, Runyankole, Ateso, Acholi, Lugbara, Swahili 등을 지원하고 중급 스마트폰에서도 인터넷 없이 돌아갑니다. Sunbird Tutor 앱으로 루간다어와 아촐리어를 배울 수도 있습니다. 주소: sunflower.sunbird.ai</p>
@@ -341,10 +378,10 @@ footer b{color:var(--lake)}
 <p><b>우간다 SNS 지형</b> — 1위는 TikTok(1,140만), WhatsApp 1,100만, YouTube 690만, Snapchat 280만 (UCC 2026년 2분기). 우간다의 기본 미디어는 15~60초 짧은 영상입니다. 현지 청년들은 긴 글을 읽지 않습니다. 복음도 그 언어로 가야 합니다. 바울은 아테네 사람의 언어로 말했습니다(사도행전 17장).</p>
 <p><b>SNS는 언제든 막힐 수 있습니다</b> — 2021년 1월 대선 때 Facebook이 차단되어 약 5년간 막혀 있었고, 2026년 1월 대선 때는 인터넷이 5일 전면 차단되고 WhatsApp·X·TikTok도 열흘간 차단됐습니다. 2026년 6월 13일 Facebook이 5년 만에 해제됐습니다. 교훈: 한 플랫폼에 모든 것을 걸지 마십시오. 연락처와 공동체는 전화번호, 문자, 직접 만나는 소그룹 등 여러 경로로 유지하세요.</p>
 <p><b>우간다 SNS 선교 공식</b> — TikTok에서 만나고(넓게, 짧게, 많이), WhatsApp으로 양육하고(좁게, 깊게, 관계로), YouTube로 깊어집니다(긴 설교, 교육, 기록).</p>
-</div>
+</div></details>
 
-<h2>1일차 · 20분 만에 주일 사역 완성하기</h2>
-<div class="card pad">
+<details class="acc"><summary>1일차 · 20분 만에 주일 사역 완성하기</summary>
+<div class="pad">
 <p>본문 요한일서 5:4~5, 대상 우간다 시골 교회 청소년 30명을 기준으로 시연했습니다.</p>
 <p><b>STEP 1 설교 개요(3분)</b> — "너는 아프리카에서 20년 동안 청소년 사역을 한 선교사야. 우간다 시골 교회 청소년 30명(13~18세)에게 요한일서 5장 4~5절 '세상을 이기는 믿음'으로 10분 설교를 하려고 해. 이 아이들은 가난, 학비 문제, 미래에 대한 불안을 겪고 있어. 설교 개요를 써 줘. 서론, 본론 3개 포인트, 결론 형식으로. 우간다 아이들이 공감할 예화 1개를 넣어 줘."</p>
 <p><b>STEP 2 쉬운 영어 + 현지어(3분)</b> — "이 설교 개요를 우간다 중학생 수준의 쉬운 영어로 바꿔 줘. 그리고 핵심 문장 3개는 루간다어로도 써 줘." AI 번역은 초안입니다. 반드시 현지인이 검수합니다.</p>
@@ -352,20 +389,20 @@ footer b{color:var(--lake)}
 <p><b>STEP 4 말씀 카드</b> — Canva 또는 AI 이미지로 "아프리카 사바나의 일출, 언덕 위 십자가, 따뜻한 색감. 'Faith that overcomes the world - 1 John 5:4' 문구가 들어간 정사각형 말씀 카드"를 만들어 WhatsApp으로 바로 보낼 수 있습니다.</p>
 <p><b>STEP 5 30초 숏폼 영상</b> — CapCut으로 말씀 카드 이미지와 핵심 문장 3개를 넣고 자동 자막, 배경 음악, AI 영어 내레이션을 붙입니다. 이것이 우간다 청년들이 보는 형식입니다.</p>
 <p>일주일 걸리던 일이 20분이 됩니다. 남은 6일, 한 영혼을 더 만나십시오. <b>AI는 일을 줄이고, 선교사는 사람을 만납니다.</b></p>
-</div>
+</div></details>
 
-<h2>AI를 쓰는 선교사의 5가지 원칙</h2>
-<div class="card pad">
+<details class="acc"><summary>AI를 쓰는 선교사의 5가지 원칙</summary>
+<div class="pad">
 <p>사람도 틀립니다. AI는 더 그럴듯하게 틀립니다.</p>
 <p><b>원칙 1 환각</b> — AI는 틀립니다. 반드시 확인하십시오. AI가 "요한복음 3장 40절에 이렇게 기록되어 있습니다"라고 말할 수 있지만 요한복음 3장은 36절까지밖에 없습니다. 특히 위험한 것은 성경 구절, 인용, 통계, 사람 이름, 약 정보입니다. 성경 인용은 반드시 성경책으로 확인합니다.</p>
 <p><b>원칙 2 보안</b> — 현지 성도의 정보를 지키십시오. 현지 성도의 얼굴, 실명, 사는 곳, 개종자 정보, 민감한 사역 내용, 후원자 개인정보와 계좌 정보는 올리지 않습니다. AI에 입력한 내용은 어딘가에 저장될 수 있다고 생각하십시오. 우리가 지킬 것은 데이터가 아니라 사람입니다.</p>
 <p><b>원칙 3 검수</b> — 번역은 초안, 현지 동역자가 완성합니다. 현지인을 검수자로 세우는 것 자체가 제자훈련입니다.</p>
 <p><b>원칙 4 영성</b> — 설교는 써 줘도 기도는 대신 못 합니다. AI가 아껴 준 시간을 기도와 사람에게 쓰십시오.</p>
 <p><b>원칙 5 주인</b> — AI는 도구, 주인은 성령님입니다. 망치에는 죄가 없습니다. 쓰는 사람의 마음이 중요합니다.</p>
-</div>
+</div></details>
 
-</div><div id="mat-day2" style="display:none"><h2>2일차 · 클로드 시작하기</h2>
-<div class="card pad">
+</div><div id="mat-day2" style="display:none"><details class="acc" open><summary>2일차 · 클로드 시작하기</summary>
+<div class="pad">
 <p><b>오늘의 비서, 클로드 하나로 다 해 봅니다.</b> 🎤 마이크: 말로 부탁하기(타자 대신 한국어로 말하면 글로 바뀝니다). ➕ 더하기: 사진·서류 보여 주기(영어 공문도, 사역 자료도 사진으로 올립니다). 💬 대화: 글 고쳐 쓰기("더 따뜻하게" 하고 계속 부탁합니다). 🖥 아티팩트: 홈페이지 만들기(말로 부탁하면 화면이 완성되어 나옵니다). 하나만 제대로 익히면 됩니다.</p>
 <p><b>시작 전 준비</b> — 클로드 앱을 열고(처음이면 앱 설치, 로그인, 문자 인증), 마이크 버튼을 찾아 언어를 한국어로 고르고, 옆 사람과 짝을 짓습니다. 지킬 것: 현지 성도의 실명, 얼굴, 사는 곳과 여권번호는 클로드에 넣지 않습니다. 클로드가 알려 준 성경 구절은 성경책으로 꼭 확인합니다.</p>
 <p><b>왜 글이 뻔할까요?</b> 클로드는 오늘 처음 출근한 비서입니다. 똑똑하지만 선교사님 사정을 하나도 모릅니다. 누구에게, 왜, 어떤 분위기로 쓸지 알려 줘야 합니다.</p>
@@ -373,28 +410,28 @@ footer b{color:var(--lake)}
 <p><b>같은 AI, 다른 결과</b> — "후원자에게 보낼 편지 써 줘"만 하면 뻔한 감사 편지가 나옵니다. 누·상·일·모로 부탁하면 우물 완공, 아이들 200명, "Webale Yesu!" 같은 구체적인 이야기가 살아납니다.</p>
 <p><b>한 번에 끝내지 마세요. 클로드와는 대화합니다.</b> 마법의 문장 여섯 개 — 너무 길 때 "절반으로 줄여 줘", 너무 딱딱할 때 "더 따뜻하게 바꿔 줘", 마음에 안 들 때 "다른 버전 3개 더", 어려울 때 "초등학생도 알게 쉽게", 번역이 필요할 때 "쉬운 영어로 바꿔 줘", 비밀 무기 "더 좋은 결과를 위해 나한테 필요한 질문을 해 줘".</p>
 <p><b>실습 1 사역 소개글</b> — 누: 너는 따뜻한 글을 잘 쓰는 선교 편지 전문가야. 상: 나는 우간다 [지역]에서 [몇 년]째 [사역]을 해. 요즘 기뻤던 일은 [한 가지]. 읽을 분들은 [50~70대 권사님]. 일: 내 사역 소개글을 써 줘. 모: 7줄, 존댓말, 마지막에 기도제목 1개. 최소 두 번은 고쳐 달라고 하세요.</p>
-</div>
+</div></details>
 
-<h2>2일차 · 네 가지 질문에 답합니다</h2>
-<div class="card pad">
+<details class="acc"><summary>2일차 · 네 가지 질문에 답합니다</summary>
+<div class="pad">
 <p><b>질문 1 나만의 AI 조교</b> — 매주 만드는 수업 자료를 버튼 하나로. 도구는 바뀌어도 내 규칙은 남습니다. 대상 나이, 순서, 분량, 말투를 글로 정리하고 "이 규칙을 스킬로 만들어 줘"라고 저장하면, 다음부터는 본문만 넣으면 같은 틀로 나옵니다. 예: "너는 우간다 주일학교 교사인 나의 수업 조교야. 내가 성경 본문과 주제를 주면 항상 이 순서로 만들어 줘. 1) 핵심 메시지 한 문장 2) 7~10세용 질문 5개 3) 짧은 기도문 4) 슬라이드 6장 초안. 쉬운 말을 쓰고, 우간다 아이들의 일상에서 예를 들어 줘. 이 규칙을 다음에도 쓸 수 있게 스킬로 만들어 줘." 저장이 안 되면 메모장에 저장해 두고 새 대화에 본문과 함께 붙여 넣으세요.</p>
 <p><b>질문 2 긴 책과 강의 자료 분석</b> — 환각을 줄이는 세 마디: "이 자료 안에서만 답해 줘"(AI의 추측을 막습니다), "쪽수와 원문 근거를 밝혀 줘"(내가 직접 확인합니다), "없으면 없다고 말해 줘"(지어낸 답을 줄입니다). 예: "(PDF 첨부) 첨부한 자료 안에서만 답해 줘. 1) 핵심 주장 5개를 쪽수와 짧은 원문 근거와 함께 정리해 줘. 2) [가족체계이론] 관점에서 분석하되, 자료 내용과 너의 해석을 구분해 줘. 3) 자료에 없는 내용은 '자료에 없음'이라고 써 줘. 4) 마지막에 슬라이드 8장 초안으로 바꿔 줘." 상담 기록 같은 개인정보는 올리지 않습니다.</p>
 <p><b>질문 3 10분 만에 슬라이드·학습지</b> — 생각은 클로드에게, 디자인은 캔바에게. 클로드가 대본을 슬라이드 6장으로 나누고, 캔바 AI에 글과 그림 설명을 넣고, 아이들 눈높이에 맞게 손질합니다. 그림 설명은 구체적으로: "우간다 마을의 7세 어린이, 밝은 그림책 느낌". 예: "(수업 대본 붙여넣기) 이 대본을 7~10세 우간다 어린이용 슬라이드 6장으로 나눠 줘. 장마다 제목, 두 문장 이내의 글, 캔바에 넣을 영어 그림 프롬프트를 써 줘. 그림은 모두 밝은 그림책 느낌으로 통일해 줘. 끝에 한 장짜리 학습지도 만들어 줘."</p>
 <p><b>질문 4 AI 동시통역 설교</b> — 통역은 AI가 돕고 감수는 사람이 합니다. 스와힐리어는 구글 번역 앱과 이어폰으로 실시간 통역이 지원됩니다. 루간다어는 예배에 쓰기 전에 짧은 문장으로 먼저 시험하세요. 설교 원고는 미리 번역하고 현지 사역자가 성경 구절과 신학 용어를 감수합니다. 한 단어가 복음의 뜻을 바꿀 수 있습니다. 예: "(설교문 붙여넣기) 이 설교문을 동시통역하기 좋게 짧은 문장으로 다듬고 영어와 스와힐리어로 번역해 줘. 성경 구절과 신학 용어는 따로 표로 모아 현지 사역자가 감수할 수 있게 해 줘."</p>
-</div>
+</div></details>
 
-<h2>2일차 · 내 사역 홈페이지 만들기</h2>
-<div class="card pad">
+<details class="acc"><summary>2일차 · 내 사역 홈페이지 만들기</summary>
+<div class="pad">
 <p>사진 세 장을 찍었더니 홈페이지가 되었습니다. 이미 있는 자료를 AI가 휴대폰 화면에 맞게 다시 구성합니다. 다섯 단계: ① 내 정보 채우기(이름, 사역지, 한 줄 소개, 소명 이야기, 주요 사역, 현지 소식, 기도제목, 후원 문의, 연락처) ② 클로드에 붙여 넣고 사진 첨부(사역 책자나 기도편지를 찍은 사진도 됩니다) ③ 휴대폰으로 보며 고치기("글씨를 더 크게"처럼 말로 부탁) ④ 누구나 열리게 공개하기(유료: 컴퓨터 claude.ai에서 공유, Anyone with the link / 무료: Netlify) ⑤ 링크와 QR코드로 전하기. 보안 지역은 파송단체와 먼저 상의하세요.</p>
 <p><b>프롬프트 ① 자료 사진이 있는 분</b> — 누: 너는 선교단체 랜딩페이지를 만드는 전문 디자이너야. 상: 첨부한 사진은 내 사역 자료야. 한국 후원자가 휴대폰으로 볼 거야. 일: 사진 속 내용으로 한 페이지 랜딩페이지를 만들어 줘. 모: 첫 화면에 한 문장 소개, 그다음 선교사 소개, 주요 사역, 앞으로의 꿈, 기도제목 순서. 큰 글씨, 따뜻한 색. 자료에 없는 내용은 지어내지 마.</p>
 <p><b>프롬프트 ② 자료가 없는 분</b> — 누: 너는 선교사를 취재하는 기자이자 웹 디자이너야. 상: 나는 우간다 선교사인데 정리된 자료가 없어. 한국 후원자에게 보여 줄 거야. 일: 나에게 질문을 한 번에 하나씩, 모두 다섯 개만 해 줘. 다 들은 뒤에 랜딩페이지를 만들어 줘. 모: 내 말투를 살려서 따뜻하게. 휴대폰에서 보기 좋게. 내가 말하지 않은 내용은 넣지 마.</p>
 <p><b>프롬프트 ③ 알리고 싶은 일이 있는 분</b> — 누: 너는 선교 프로젝트를 알리는 랜딩페이지 전문가야. 상: 우간다 [지역]에서 [우물 파기/캠프]를 준비해. 이유는 [이유], 일정은 [날짜]야. 일: 이 일 하나만 알리고 기도를 부탁하는 랜딩페이지를 만들어 줘. 모: 질문 한 문장, 필요한 이유, 진행 계획, 기도제목 3가지 순서. 계좌번호와 사람 이름은 넣지 마.</p>
 <p><b>공개하기 전에 3초 확인</b> — ① 현지 성도의 얼굴, 실명, 위치가 드러나지 않는가? ② 정치적으로 민감한 내용은 없는가? ③ 사역지를 알 수 있는 교회 간판, 마을 이름이 보이지 않는가? ④ 아이들 사진은 보호자 동의를 받았는가? ⑤ 후원 계좌를 공개 글에 올리지 않았는가? 3초 확인이 3년의 사역을 지킵니다.</p>
 <p><b>무료로 공개하기: Netlify 네 단계</b> — ① "사진까지 포함해서 index.html 파일 하나로 만들어 줘"라고 부탁해 파일로 받기 ② 컴퓨터 새 폴더에 index.html 넣기(이름 그대로) ③ netlify.com/drop에 폴더 끌어다 놓기 ④ 무료 가입해 저장한 뒤 공개(Publish)로 바꾸기. 새 계정은 비공개로 시작하니 다른 휴대폰으로 열어 보고 나눕니다. 고칠 때는 기존 사이트에 다시 올려야 주소와 QR코드가 그대로입니다.</p>
-</div>
+</div></details>
 
-<h2>프롬프트 카드 · 템플릿 다섯 개</h2>
-<div class="card pad">
+<details class="acc"><summary>프롬프트 카드 · 템플릿 다섯 개</summary>
+<div class="pad">
 <p>괄호만 바꿔 쓰는 템플릿입니다. 인터넷이 없어도 이 카드만 있으면 됩니다.</p>
 <p><b>① 주일학교 교안</b> — 너는 아프리카 어린이 사역 경험이 많은 교육 전문가야. 우간다 [지역] [나이]세 [인원]명, 전기 [있음/없음]. [성경 본문]으로 35분 교안을 표로, 암송 구절 포함해서 써 줘.</p>
 <p><b>② 기도편지</b> — 너는 따뜻한 선교 편지 전문가야. 나는 우간다 [지역]에서 [사역] 중이고, 이번 달 소식은 [소식]이야. A4 한 장, 존댓말, 성경 구절 1개, 기도제목 3가지로 써 줘.</p>
@@ -402,34 +439,34 @@ footer b{color:var(--lake)}
 <p><b>④ 영어 서류 읽기</b> — (사진을 올리고) 이 문서의 핵심을 한국어 3줄로 요약하고, 내가 해야 할 일과 마감일, 주의할 점을 알려 줘.</p>
 <p><b>⑤ 홈페이지</b> — (클로드에 자료 사진을 올리고) 이 내용으로 한국 후원자가 휴대폰으로 볼 한 페이지 홈페이지를 만들어 줘. 큰 글씨, 따뜻한 색. 자료에 없는 내용은 지어내지 마.</p>
 <p><b>추천 앱</b> — 글쓰기, 서류, 교안, 홈페이지: 클로드. 말로 대화: 클로드 음성 모드. 영상: CapCut. 예비: 챗GPT, 제미나이. 우간다 SNS 공식: TikTok에서 만나고, WhatsApp으로 양육하고, YouTube로 깊게. 후원자에게는 카톡, 블로그, 유튜브.</p>
-</div>
+</div></details>
 
-<h2>자주 나오는 질문</h2>
-<div class="card pad">
+<details class="acc"><summary>자주 나오는 질문</summary>
+<div class="pad">
 <p><b>유료 버전을 써야 하나요?</b> 무료 클로드로 시작합니다. 한도가 자주 차거나 홈페이지 링크가 필요할 때 유료로 바꾸세요. 한 달만 써 보고 결정하셔도 됩니다.</p>
 <p><b>데이터 비용이 걱정됩니다.</b> 글쓰기는 데이터를 거의 안 씁니다. 이미지와 영상만 와이파이에서 하세요.</p>
 <p><b>어떤 AI가 제일 좋아요?</b> 저는 클로드를 씁니다. 제일 좋은 AI는 매일 쓰는 AI입니다.</p>
 <p><b>AI로 설교를 써도 되나요?</b> 개요와 자료 정리는 도움을 받으세요. 묵상과 기도와 성령의 인도는 대신 못 합니다.</p>
 <p><b>MK들이 숙제를 베껴요.</b> "답 줘" 대신 "설명해 줘, 힌트 줘" 하고 바르게 쓰게 합니다.</p>
 <p><b>나이가 많아서 자신이 없어요.</b> 마이크 버튼 하나면 됩니다.</p>
-</div>
+</div></details>
 
-<h2>SNS 선교 전략</h2>
-<div class="card pad">
+<details class="acc"><summary>SNS 선교 전략</summary>
+<div class="pad">
 <p>선교사님의 SNS는 두 방향을 바라봅니다. 앞으로(현지인을 향해)는 복음 전파와 양육, TikTok·WhatsApp·YouTube, 쉬운 영어와 현지어. 뒤로(한국 후원자를 향해)는 소식 전달과 기도 동역, 카카오톡·블로그·유튜브, 한국어. 목적도, 도구도, 언어도 다릅니다. 섞으면 둘 다 놓칩니다.</p>
 <p>TikTok에서 만나고(15~60초 말씀, 찬양, 청년 간증), WhatsApp으로 양육하고(매일 말씀 카드, 주간 성경공부 음성), YouTube로 깊어집니다(긴 설교와 교육을 모아 두는 도서관). 주인공은 현지 청년, 선교사님은 카메라 뒤에서 기획하고 훈련하고 세워 주는 일. 이것이 숏폼 시대의 제자훈련입니다.</p>
 <p>한 바구니에 모든 달걀을 담지 마십시오. SNS는 문일 뿐, 집은 공동체입니다. 플랫폼은 막힐 수 있으니 연락처는 여러 경로로 유지하고, 가장 강한 네트워크는 오프라인 공동체입니다.</p>
 <p>한국 후원자를 향해서는, 잘 쓴 글 한 편보다 매주 쓰는 평범한 글이 낫습니다. 23년 블로거의 비결은 꾸준함이고, 꾸준함이 어려운 이유는 시간이 없어서입니다. 그 시간을 클로드가 만들어 드립니다.</p>
-</div>
+</div></details>
 
-<h2>30일 AI 선교 챌린지</h2>
-<div class="card pad">
+<details class="acc"><summary>30일 AI 선교 챌린지</summary>
+<div class="pad">
 <p>수련회가 끝난 뒤 30일이 진짜입니다. 하루 5~10분씩입니다. 1주 친해지기: 매일 AI에게 질문 하나. 2주 업무 맡기기: 이메일, 공문, 보고서를 AI로 초안 작성. 3주 사역에 쓰기: 교안, 성경공부, 설교 개요를 함께. 4주 나누기: 현지 동역자 1명에게 AI 가르치기.</p>
 <p>"충성된 사람들에게 부탁하라 그들이 또 다른 사람들을 가르칠 수 있으리라" (디모데후서 2:2). 한 분이 한 명씩만 가르치면 100명이 200명이 됩니다.</p>
 <p>휴대폰 메모장에 네 줄을 적어 두세요. 1. 나는 앞으로 30일 동안 ______에 AI를 쓰겠습니다. 2. 첫 번째로 만들 것은 ______입니다. 3. AI를 가르쳐 줄 현지 동역자는 ______입니다. 4. 나의 짝꿍은 ______입니다. 2주 뒤 짝꿍에게 "잘 되고 있어요?" 하고 연락하세요.</p>
 <p><b>이틀 동안 배운 것, 세 문장으로 기억하세요.</b> 첫째, AI는 비서, 선교사님은 사장님. 확인과 결정은 언제나 사람이 합니다. 둘째, 부탁은 누·상·일·모. 가장 중요한 것은 상황입니다. 셋째, AI는 일을 줄이고, 선교사는 사람을 만납니다. 아낀 시간은 한 영혼에게.</p>
 <p>인공지능이 아무리 발달해도 내 인생을 대신 살아줄 수는 없습니다. 하나님께서 내게 주신 달란트와 사명까지 대신할 수도 없습니다. AI는 선교사님을 대신할 수 없습니다. 준비 시간을 줄여, 한 영혼을 더 만나게 해 드립니다. 감사합니다. Webale nnyo!</p>
-</div>
+</div></details>
 </div>
 </section>
 
@@ -472,191 +509,25 @@ footer b{color:var(--lake)}
   </div>
   <div class="foot"><div><button class="like" id="pvlike" onclick="toggleLike()" aria-label="좋아요"><span id="pvheart">🤍</span><span id="pvlikecnt">0</span></button><button class="dl" id="pvdl" onclick="downloadOriginal()">⬇ 원본 다운로드</button><div class="hint">좌우로 밀어서 넘겨보세요</div></div></div>
 </div>
-<div id="lb" onclick="if(event.target.id==='lb')unzoom()"><button onclick="unzoom()" aria-label="닫기">✕</button><img src="map.jpg" alt="확대 지도"></div>
 
 
 <script>
 /* ---------- Tabs ---------- */
+const TABS=['apply','photo','material','nusang','qa'];
 function show(k){
-  
-  if(k==='qa' && typeof qLoad==='function') setTimeout(qLoad,0);
-  ['apply','photo','material','nusang','qa'].forEach(function(x){
+  if(k==='qa') setTimeout(qLoad,0);
+  if(k==='photo') setTimeout(loadGallery,0);
+  TABS.forEach(function(x){
     document.getElementById('sec-'+x).style.display=x===k?'block':'none';
     document.getElementById('tab-'+x).className=x===k?'on':'';
   });
+  try{ history.replaceState(null,'','#'+k); }catch(e){}
   const top=document.querySelector('nav').offsetTop;
   if(window.scrollY>top) window.scrollTo({top:top,behavior:'smooth'});
 }
-function zoom(){document.getElementById('lb').style.display='block';document.body.style.overflow='hidden'}
-function unzoom(){document.getElementById('lb').style.display='none';document.body.style.overflow=''}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-/* ---------- Program ---------- */
-const PROGRAM=[
- {d:17,w:'목',items:[['09:00','등록'],['10:30','개회예배'],['11:30','환영사 · 오리엔테이션'],['12:00','점심 (가족) + 입실'],['13:30','웃음치료 1'],['15:00','티타임'],['15:30','AI 특강 1'],['17:00','대사관 특강 (박성준 영사)'],['18:30','저녁 (지역)'],['20:00','저녁집회 1'],['22:00','친교의 밤']]},
- {d:18,w:'금',items:[['07:30','아침'],['08:30','선교사소개 1'],['09:00','AI 특강 2'],['10:30','휴식'],['11:00','웃음치료 2'],['12:30','점심 (연령)'],['14:30','자유시간'],['18:00','저녁 (사역)'],['19:30','저녁집회 2'],['22:00','친교의 밤']]},
- {d:19,w:'토',items:[['07:30','아침'],['08:30','선교사소개 2'],['09:00','총회'],['10:30','티타임 + 체크아웃'],['11:00','폐회예배'],['12:30','점심 (자유)']]}
-];
-function kind(t){
-  if(/예배|집회/.test(t))return['worship','<span class="tag w">예배</span>'];
-  if(/특강|웃음치료|선교사소개|총회/.test(t))return['lecture','<span class="tag l">세션</span>'];
-  if(/아침|점심|저녁 \(|티타임/.test(t))return['meal','<span class="tag m">식사·쉼</span>'];
-  return['',''];
-}
-function kampala(){ // East Africa Time, UTC+3
-  const n=new Date(Date.now()+3*3600e3);
-  return{y:n.getUTCFullYear(),m:n.getUTCMonth()+1,d:n.getUTCDate(),min:n.getUTCHours()*60+n.getUTCMinutes()};
-}
-const toMin=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
-let curDay=0;
-function renderDays(){
-  document.getElementById('days').innerHTML=PROGRAM.map((p,i)=>
-    '<button class="'+(i===curDay?'on':'')+'" onclick="pickDay('+i+')"><small>12월 '+p.d+'일</small><strong>'+p.w+'요일</strong></button>').join('');
-}
-function renderProgram(){
-  const k=kampala(), p=PROGRAM[curDay], today=(k.y===2026&&k.m===12&&k.d===p.d);
-  let liveIdx=-1;
-  if(today){p.items.forEach((it,i)=>{if(toMin(it[0])<=k.min)liveIdx=i});}
-  document.getElementById('tl').innerHTML=p.items.map((it,i)=>{
-    const [cls,tag]=kind(it[1]);
-    let st=''; if(today){ if(i===liveIdx)st=' live'; else if(i<liveIdx)st=' past'; }
-    return '<li class="t-'+cls+st+'"><time>'+it[0]+'</time><span class="dot"></span><div class="ev">'+esc(it[1])+tag+'</div></li>';
-  }).join('');
-}
-function pickDay(i){curDay=i;renderDays();renderProgram()}
-function initProgram(){
-  const k=kampala();
-  if(k.y===2026&&k.m===12){const i=PROGRAM.findIndex(p=>p.d===k.d);if(i>=0)curDay=i;}
-  renderDays();renderProgram();
-  // "지금" banner in hero
-  const p=PROGRAM.find(p=>k.y===2026&&k.m===12&&p.d===k.d);
-  if(p){
-    let cur=null,next=null;
-    p.items.forEach(it=>{if(toMin(it[0])<=k.min)cur=it;else if(!next)next=it;});
-    const el=document.getElementById('now');
-    let h='';
-    if(cur)h+='지금 · <b>'+esc(cur[1])+'</b>';
-    if(next)h+=(h?'&nbsp;&nbsp;|&nbsp;&nbsp;':'')+'다음 · '+next[0]+' '+esc(next[1]);
-    if(h){el.innerHTML=h;el.style.display='block';}
-  }
-}
-
-/* ---------- Hotel ---------- */
-const PLACES=[[1,'Main Entrance','정문'],[2,'Eastern Car Park','동쪽 주차장'],[3,'Reception','리셉션'],[4,'Nyanja / Lake Terrace Restaurant','냔자/레이크테라스 식당'],[5,'SRM Poolside Restaurant','수영장 옆 식당'],[6,'Sunset Restaurant','선셋 식당'],[7,'Marina Restaurant','마리나 식당'],[8,'Lake Grill','레이크 그릴'],[9,'Bake-o-logy','베이커리'],[10,'Viking Bar','바이킹 바'],[11,'Presidential Suites','프레지덴셜 스위트'],[12,'Executive Suites','이그제큐티브 스위트'],[13,'Executive Rooms','이그제큐티브 객실'],[14,'Presidential Cottages','프레지덴셜 코티지'],[15,'Superior Rooms','슈피리어 객실'],[16,'Junior Suites','주니어 스위트'],[17,'Studio Rooms','스튜디오 객실'],[18,'Deluxe Rooms','디럭스 객실'],[19,'Garden Villas','가든 빌라'],[20,'Calabash Spa & Salon','칼라바시 스파·미용실'],[21,'Olympic Size Swimming Pool','올림픽 규격 수영장'],[22,'Infinity Pool','인피니티 풀'],[23,'Marina','마리나(선착장)'],[24,'Equestrian Centre','승마장'],[25,'East Wing - Conference rooms','동쪽동 회의실'],[26,'Speke Ballroom Gardens','스피케 볼룸 정원'],[27,'West Wing - Conference rooms','서쪽동 회의실'],[28,'Commonwealth Banquet Hall','커먼웰스 연회장'],[29,'Lakeside','호숫가'],[30,'Lower Peace Hub','아래쪽 피스 허브'],[31,'Upper Peace Hub','위쪽 피스 허브'],[32,'Flag Mast','깃대'],[33,'Mango Gardens','망고 정원'],[34,'Speke Resort Convention Centre','스피케 리조트 컨벤션 센터'],[35,'West Car Park','서쪽 주차장'],[36,'West Entrance','서쪽 입구'],[37,'Marina Gardens','마리나 정원'],[38,'Service Entry','직원·서비스 입구']];
-const KEY=[1,9,12];
-function filterPlaces(){
-  const q=(document.getElementById('q').value||'').trim().toLowerCase();
-  const list=PLACES.filter(p=>!q||String(p[0])===q||p[1].toLowerCase().includes(q)||p[2].includes(q));
-  document.getElementById('places').innerHTML=list.length?list.map(p=>
-    '<li class="'+(KEY.includes(p[0])?'key':'')+'"><div class="pin"><span>'+p[0]+'</span></div><div><div class="en">'+esc(p[1])+'</div><div class="ko">'+esc(p[2])+'</div></div></li>').join('')
-    :'<li class="muted">찾는 장소가 없어요.</li>';
-}
-
-/* ---------- Notice board ---------- */
-async function loadAds(){
-  try{const ads=await (await fetch("https://keys-api.team.ug/ads")).json();
-  ADS=ads;
-  document.getElementById('adlist').innerHTML=ads.length?ads.map((a,i)=>
-    '<div class="post" id="post'+i+'"><b>'+esc(a.name)+'</b>'+(atMs(a)?'<span class="pwhen">'+adWhen(a)+'</span>':'')+'<div class="txt">'+esc(a.text)+'</div>'
-    +'<button class="del" onclick="askDel('+i+')" aria-label="삭제">✕</button>'
-    +'<div class="delbox"><input type="password" inputmode="numeric" placeholder="삭제 암호" onkeydown="if(event.key===\'Enter\')doDel('+i+')">'
-    +'<button onclick="doDel('+i+')">삭제</button><button class="cancel" onclick="askDel('+i+',true)">취소</button></div>'
-    +'<div class="delmsg"></div></div>').join('')
-    :'<p class="muted" style="text-align:center">아직 글이 없습니다. 첫 소식을 남겨주세요!</p>';
-  }catch(e){}
-}
-let ADS=[];
-function adWhen(a){ const d=new Date(atMs(a)+3*3600e3); return (d.getUTCMonth()+1)+'/'+d.getUTCDate()+' '+d.getUTCHours()+':'+String(d.getUTCMinutes()).padStart(2,'0'); }
-function askDel(i,close){
-  const box=document.querySelector('#post'+i+' .delbox');
-  box.classList.toggle('open',!close);
-  document.querySelector('#post'+i+' .delmsg').textContent='';
-  if(!close) box.querySelector('input').focus();
-}
-// 암호 확인은 서버가 해요 (암호를 페이지에 넣으면 누구나 소스에서 볼 수 있어서)
-async function doDel(i){
-  const a=ADS[i], el=document.getElementById('post'+i);
-  const pw=el.querySelector('.delbox input').value.trim(), msg=el.querySelector('.delmsg');
-  if(!pw){msg.textContent='암호를 넣어주세요.';return;}
-  msg.textContent='삭제 중...';
-  try{
-    const key=(a.id!==undefined&&a.id!==null)?a.id:i;
-    const r=await fetch("https://keys-api.team.ug/ads/"+encodeURIComponent(key),{method:'DELETE',
-      headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw,name:a.name,text:a.text})});
-    if(r.ok){loadAds();}
-    else msg.textContent=(r.status===401||r.status===403)?'암호가 틀렸어요.':'삭제하지 못했어요.';
-  }catch(e){msg.textContent='삭제하지 못했어요.';}
-}
-/* ---------- 청소년 톡방 ---------- */
-const YOUTH_API="https://keys-api.team.ug/youth";
-let YADS=[], yLastLen=-1;
-try{ document.getElementById('yname').value=localStorage.getItem('kmaYName')||''; }catch(e){}
 function atMs(a){ const v=a.at??a.time??a.created??a.createdAt??a.date; if(v==null) return 0; return typeof v==='number'?v:(Date.parse(v)||0); }
-function yWhen(a){
-  const t=atMs(a); if(!t) return '';
-  const d=new Date(t+3*3600e3); return d.getUTCHours()+':'+String(d.getUTCMinutes()).padStart(2,'0');
-}
-async function yLoad(){
-  const box=document.getElementById('ychat');
-  try{
-    const r=await fetch(YOUTH_API); if(!r.ok) throw new Error(r.status);
-    YADS=await r.json();
-    if(YADS.some(atMs)) YADS.sort((x,y)=>atMs(x)-atMs(y));   // 오래된 글 → 최신 글 (대화 순서)
-  }catch(e){ if(yLastLen<0) box.innerHTML='<p class="yempty">톡방을 준비 중이에요.</p>'; return; }
-  let me=''; try{ me=localStorage.getItem('kmaYName')||''; }catch(e){}
-  if(document.querySelector('.ymsg .delbox.open')) return;   // 삭제 암호 입력 중엔 새로고침 안 함
-  const atBottom=box.scrollHeight-box.scrollTop-box.clientHeight<40;
-  box.innerHTML=YADS.length?YADS.map((a,i)=>
-    '<div class="ymsg'+(me&&a.name===me?' mine':'')+'" id="ym'+i+'"><div class="who">'+esc(a.name)+'<span class="when">'+yWhen(a)+'</span></div>'
-    +'<div class="txt">'+esc(a.text)+'</div>'
-    +'<button class="del" onclick="yAskDel('+i+')" aria-label="삭제">✕</button>'
-    +'<div class="delbox"><input type="password" inputmode="numeric" placeholder="삭제 암호" onkeydown="if(event.key===\'Enter\')yDel('+i+')">'
-    +'<button onclick="yDel('+i+')">삭제</button><button class="cancel" onclick="yAskDel('+i+',true)">취소</button></div>'
-    +'<div class="delmsg"></div></div>').join('')
-    :'<p class="yempty">첫 인사를 남겨보세요! 👋</p>';
-  if(atBottom||YADS.length!==yLastLen) box.scrollTop=box.scrollHeight;
-  yLastLen=YADS.length;
-}
-async function yPost(){
-  const name=document.getElementById('yname').value.trim(), text=document.getElementById('ytext').value.trim();
-  const msg=document.getElementById('ymsg');
-  if(!name||!text){msg.textContent='이름과 메시지를 넣어주세요.';return;}
-  try{ localStorage.setItem('kmaYName',name); }catch(e){}
-  msg.textContent='보내는 중...';
-  try{
-    const r=await fetch(YOUTH_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,text})});
-    if(r.ok){msg.textContent='';document.getElementById('ytext').value='';yLoad();}
-    else msg.textContent='보내지 못했어요.';
-  }catch(e){msg.textContent='보내지 못했어요.';}
-}
-function yAskDel(i,close){
-  const el=document.getElementById('ym'+i), box=el.querySelector('.delbox');
-  box.classList.toggle('open',!close); el.querySelector('.delmsg').textContent='';
-  if(!close) box.querySelector('input').focus();
-}
-async function yDel(i){
-  const a=YADS[i], el=document.getElementById('ym'+i);
-  const pw=el.querySelector('.delbox input').value.trim(), msg=el.querySelector('.delmsg');
-  if(!pw){msg.textContent='암호를 넣어주세요.';return;}
-  try{
-    const key=(a.id!==undefined&&a.id!==null)?a.id:i;
-    const r=await fetch(YOUTH_API+'/'+encodeURIComponent(key),{method:'DELETE',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({password:pw,name:a.name,text:a.text})});
-    if(r.ok){el.querySelector('.delbox').classList.remove('open');yLoad();}
-    else msg.textContent=(r.status===401||r.status===403)?'암호가 틀렸어요.':'삭제하지 못했어요.';
-  }catch(e){msg.textContent='삭제하지 못했어요.';}
-}
-
-async function postAd(){
-  const name=document.getElementById('adname').value.trim(), text=document.getElementById('adtext').value.trim();
-  const msg=document.getElementById('admsg');
-  if(!name||!text){msg.textContent='이름과 내용을 넣어주세요.';return;}
-  msg.textContent='올리는 중...';
-  try{const r=await fetch("https://keys-api.team.ug/ads",{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,text})});
-    if(r.ok){msg.textContent='올렸습니다.';document.getElementById('adtext').value='';loadAds();}
-    else msg.textContent='실패했습니다.';
-  }catch(e){msg.textContent='실패했습니다.';}
-}
+function adWhen(a){ const d=new Date(atMs(a)+3*3600e3); return (d.getUTCMonth()+1)+'/'+d.getUTCDate()+' '+d.getUTCHours()+':'+String(d.getUTCMinutes()).padStart(2,'0'); }
 
 /* ---------- Photos ---------- */
 const PHOTO_API = "https://script.google.com/macros/s/AKfycbwROqmOKNgOVvZnOyWAwjhOso7ySpEVieau1-sEbAcJxUoph4QVesm4kQanDLwXErid/exec";
@@ -847,109 +718,8 @@ async function toggleLike(){
 }
 
 
-/* ---------- 참석자: 표를 카드로 바꾸고 이름 검색 ---------- */
-const WHO={};
-function splitTop(str){ const out=[]; let d=0,cur=''; for(const c of str){ if(c==='(')d++; if(c===')')d--; if(c===','&&d===0){out.push(cur.trim());cur='';} else cur+=c; } if(cur.trim())out.push(cur.trim()); return out; }
-function nameOf(x){ const i=x.indexOf('('); return i<0?{n:x.trim(),p:''}:{n:x.slice(0,i).trim(),p:x.slice(i+1,x.lastIndexOf(')')).trim()}; }
-function person(n){ return WHO[n]||(WHO[n]={n,room:'',mates:[],region:'',place:'',min:[]}); }
-function enhanceRooms(){
-  const sec=document.getElementById('sec-rooms'); if(!sec) return;
-  const rows=tb=>[...tb.querySelectorAll('tr')].map(tr=>{const td=tr.querySelectorAll('td');return [td[0].textContent.trim(),td[1]?td[1].textContent.trim():''];});
-  document.querySelectorAll('#sub-rooms table').forEach(tb=>{
-    const g=document.createElement('div'); g.className='roomgrid';
-    rows(tb).forEach(([code,names])=>{
-      const list=names.split(',').map(x=>x.trim()).filter(Boolean);
-      list.forEach(n=>{const p=person(n);p.room=code;p.mates=list.filter(m=>m!==n);});
-      const c=document.createElement('div'); c.className='rcard'; c.dataset.names='|'+list.join('|')+'|';
-      c.innerHTML='<div class="rc">'+esc(code)+'</div><div class="rn">'+list.map(esc).join('<br>')+'</div>'; g.appendChild(c);
-    });
-    tb.replaceWith(g);
-  });
-  const chipify=(id,kind)=>document.querySelectorAll('#'+id+' table').forEach(tb=>{
-    const wrap=document.createElement('div');
-    rows(tb).forEach(([title,cell])=>{
-      const items=(kind==='region'?splitTop(cell):cell.split(',')).map(x=>x.trim()).filter(Boolean);
-      const chips=items.map(x=>{ const o=kind==='region'?nameOf(x):{n:x,p:''};
-        if(kind==='region'){const p=person(o.n);p.region=title;p.place=o.p;}
-        if(kind==='ministry'){person(o.n).min.push(title);}
-        return '<span>'+esc(o.n)+(o.p?'<i>'+esc(o.p)+'</i>':'')+'</span>'; }).join('');
-      const c=document.createElement('div'); c.className='gcard';
-      c.innerHTML='<h3>'+esc(title)+'<small>'+items.length+'명</small></h3><div class="chips">'+chips+'</div>'; wrap.appendChild(c);
-    });
-    tb.replaceWith(wrap);
-  });
-  chipify('sub-region','region'); chipify('sub-age','age'); chipify('sub-ministry','ministry');
-  showSub('rooms');
-}
-function findPerson(){
-  const q=document.getElementById('who').value.trim(), out=document.getElementById('whores');
-  document.querySelectorAll('.rcard.hit').forEach(c=>c.classList.remove('hit'));
-  if(!q){out.innerHTML='';return;}
-  const hits=Object.values(WHO).filter(p=>p.n.includes(q)).slice(0,8);
-  out.innerHTML=hits.length?hits.map(p=>
-    '<div class="wcard"><span class="wn">'+esc(p.n)+'</span>'+(p.room?'<span class="wroom">'+esc(p.room)+'</span>':'')
-    +(p.mates.length?'<div class="wl">같은 방 <b>'+p.mates.map(esc).join(', ')+'</b></div>':'')
-    +(p.region?'<div class="wl">지역 <b>'+esc(p.region)+(p.place?' · '+esc(p.place):'')+'</b></div>':'')
-    +(p.min.length?'<div class="wl">사역 <b>'+p.min.map(esc).join(', ')+'</b></div>':'')
-    +'</div>').join(''):'<p class="muted" style="margin:4px 0">찾는 이름이 없어요.</p>';
-  hits.forEach(p=>document.querySelectorAll('.rcard').forEach(c=>{ if(c.dataset.names.includes('|'+p.n+'|')) c.classList.add('hit'); }));
-}
-function showSub(k){
-  ['rooms','region','age','ministry'].forEach(function(x){
-    document.getElementById('sub-'+x).style.display = x===k ? 'block' : 'none';
-    document.getElementById('subtab-'+x).className = x===k ? 'on' : '';
-  });
-}
-showSub('rooms');
 
-
-
-const EMBASSY_API="https://keys-api.team.ug/embassy";
-let EITEMS=[];
-function eAnon(){const a=document.getElementById('e-anon').checked;
-  const n=document.getElementById('e-name');n.disabled=a;if(a)n.value='';}
-async function eLoad(){
-  try{const items=await (await fetch(EMBASSY_API)).json();
-    EITEMS=items;
-    document.getElementById('e-list').innerHTML=items.length?items.map((a,i)=>
-      '<div class="post" id="epost'+i+'"><b>'+esc(a.name)+'</b>'
-      +(a.at?'<span class="pwhen">'+adWhen({at:a.at})+'</span>':'')
-      +'<div class="txt">'+esc(a.text)+'</div>'
-      +'<button class="del" onclick="eAskDel('+i+')" aria-label="삭제">✕</button>'
-      +'<div class="delbox"><input type="password" inputmode="numeric" placeholder="삭제 암호" onkeydown="if(event.key===\'Enter\')eDel('+i+')">'
-      +'<button onclick="eDel('+i+')">삭제</button><button class="cancel" onclick="eAskDel('+i+',true)">취소</button></div>'
-      +'<div class="delmsg"></div></div>').join('')
-      :'<p class="muted" style="text-align:center">아직 건의사항이 없습니다. 첫 건의를 남겨주세요!</p>';
-  }catch(e){}
-}
-function eAskDel(i,close){
-  const box=document.querySelector('#epost'+i+' .delbox');
-  box.classList.toggle('open',!close);
-  document.querySelector('#epost'+i+' .delmsg').textContent='';
-  if(!close) box.querySelector('input').focus();
-}
-async function ePost(){
-  const anon=document.getElementById('e-anon').checked;
-  const name=document.getElementById('e-name').value.trim();
-  const text=document.getElementById('e-text').value.trim();
-  const msg=document.getElementById('e-msg');
-  if(!anon && !name){msg.textContent='이름을 적거나 익명을 체크해주세요.';return;}
-  if(!text){msg.textContent='건의사항을 적어주세요.';return;}
-  const r=await fetch(EMBASSY_API,{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({name,anon,text})});
-  if(r.ok){document.getElementById('e-text').value='';msg.textContent='올라갔습니다.';eLoad();}
-  else msg.textContent='올리기에 실패했습니다.';
-}
-async function eDel(i){
-  const a=EITEMS[i], el=document.getElementById('epost'+i);
-  const pw=el.querySelector('.delbox input').value.trim(), msg=el.querySelector('.delmsg');
-  if(!pw){msg.textContent='암호를 넣어주세요.';return;}
-  const r=await fetch(EMBASSY_API+'/'+encodeURIComponent(a.id),{method:'DELETE',
-    headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw})});
-  if(r.ok)eLoad();else msg.textContent='삭제할 수 없습니다.';
-}
-
-
+/* ---------- 신청 · 질의응답 ---------- */
 const APPLY_API="https://keys-api.team.ug/apply";
 const QA_API="https://keys-api.team.ug/qa";
 async function aLoad(){
@@ -970,13 +740,18 @@ async function aPost(){
   const msg=document.getElementById('a-msg');
   if(!name){msg.textContent='이름을 적어주세요.';return;}
   if(!email){msg.textContent='초대 받을 이메일을 적어주세요.';return;}
-  const r=await fetch(APPLY_API,{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({name,team,teamid,email,phone,note})});
-  if(r.ok){msg.textContent='신청됐습니다. 초대 메일을 보내 드리겠습니다.';
-    ['a-name','a-team','a-teamid','a-email','a-phone','a-note'].forEach(id=>document.getElementById(id).value='');
-    aLoad();
-}
-  else msg.textContent='신청에 실패했습니다.';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='이메일 주소를 다시 확인해 주세요.';return;}
+  if(!phone){msg.textContent='전화번호를 적어주세요. (입금 확인용)';return;}
+  const btn=document.getElementById('a-btn'); btn.disabled=true; msg.textContent='신청하는 중...';
+  try{
+    const r=await fetch(APPLY_API,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name,team,teamid,email,phone,note})});
+    if(r.ok){msg.textContent='신청됐습니다! 이제 모바일 머니로 50,000실링을 보내 주세요. 확인 후 초대 메일을 보내 드립니다.';
+      ['a-name','a-team','a-teamid','a-email','a-phone','a-note'].forEach(id=>document.getElementById(id).value='');
+      aLoad();
+    } else msg.textContent='신청에 실패했습니다. 잠시 후 다시 해 주세요.';
+  }catch(e){ msg.textContent='인터넷 연결을 확인하고 다시 해 주세요.'; }
+  btn.disabled=false;
 }
 let QITEMS=[];
 async function qLoad(){
@@ -1005,27 +780,23 @@ async function qPost(){
   const msg=document.getElementById('q-msg');
   if(!name){msg.textContent='이름을 적어주세요.';return;}
   if(!text){msg.textContent='질문을 적어주세요.';return;}
-  const r=await fetch(QA_API,{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({name,text})});
-  if(r.ok){document.getElementById('q-text').value='';msg.textContent='올라갔습니다.';qLoad();}
-  else msg.textContent='올리기에 실패했습니다.';
+  try{
+    const r=await fetch(QA_API,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name,text})});
+    if(r.ok){document.getElementById('q-text').value='';msg.textContent='올라갔습니다.';qLoad();}
+    else msg.textContent='올리기에 실패했습니다.';
+  }catch(e){ msg.textContent='인터넷 연결을 확인하고 다시 해 주세요.'; }
 }
 async function qDel(i){
   const a=QITEMS[i], el=document.getElementById('qpost'+i);
   const pw=el.querySelector('.delbox input').value.trim(), msg=el.querySelector('.delmsg');
   if(!pw){msg.textContent='암호를 넣어주세요.';return;}
-  const r=await fetch(QA_API+'/'+encodeURIComponent(a.id),{method:'DELETE',
-    headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw})});
-  if(r.ok)qLoad();else msg.textContent='삭제할 수 없습니다.';
+  try{
+    const r=await fetch(QA_API+'/'+encodeURIComponent(a.id),{method:'DELETE',
+      headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw})});
+    if(r.ok)qLoad();else msg.textContent=(r.status===401||r.status===403)?'암호가 틀렸어요.':'삭제할 수 없습니다.';
+  }catch(e){ msg.textContent='삭제할 수 없습니다.'; }
 }
-aLoad();
-
-
-loadGallery();
-loadLikes();
-resumeQueue();
-
-
 
 function showMat(k){
   ['day1','day2'].forEach(x=>{
@@ -1033,4 +804,16 @@ function showMat(k){
     document.getElementById('subtab-'+x).className=x===k?'on':'';
   });
 }
+function copyMomo(btn){
+  const num='0784380414';
+  const done=()=>{btn.textContent='복사됨 ✓';setTimeout(()=>btn.textContent='번호 복사',1500);};
+  try{ navigator.clipboard.writeText(num).then(done,()=>prompt('번호',num)); }catch(e){ prompt('번호',num); }
+}
+
+/* ---------- 시작 ---------- */
+(function(){ const h=(location.hash||'').slice(1); if(TABS.includes(h)) show(h); })();
+aLoad();
+loadGallery();
+loadLikes();
+resumeQueue();
 </script></body></html>
