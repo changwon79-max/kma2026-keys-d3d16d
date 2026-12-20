@@ -269,10 +269,10 @@ footer b{color:var(--lake)}
 
 <nav><div class="wrap">
 <button id="tab-apply" class="on" onclick="show('apply')">신청</button>
-<button id="tab-photo" onclick="show('photo')">사진첩</button>
-<button id="tab-material" onclick="show('material')">특강 자료</button>
 <button id="tab-nusang" onclick="show('nusang')">누상일모</button>
+<button id="tab-material" onclick="show('material')">특강 자료</button>
 <button id="tab-qa" onclick="show('qa')">질의응답</button>
+<button id="tab-photo" onclick="show('photo')">사진첩</button>
 </div></nav>
 
 <main class="wrap">
@@ -537,10 +537,6 @@ async function loadGallery(){
     const ts=f=>Date.parse(f.created||f.createdTime||f.date||f.updated||f.time||'')||0;
     if(list.some(f=>ts(f))) list.sort((a,b)=>ts(b)-ts(a));   // 날짜 정보가 있으면 최신순
     PHOTOS = list.map(f=>f.id);
-    const rec=list.slice(0,6);
-    document.getElementById('recentwrap').style.display=rec.length?'block':'none';
-    document.getElementById('recent').innerHTML=rec.map((f,i)=>
-      '<button onclick="show(\'photo\')" aria-label="사진 갤러리로 가기"><img src="'+thumb(f.id,300)+'" loading="lazy" alt=""></button>').join('');
     document.getElementById('gallery').innerHTML = list.length ? list.map((f,i) =>
       '<button onclick="openPV('+i+')" data-id="'+esc(f.id)+'" aria-label="사진 '+(i+1)+' 크게 보기">'
       + '<img src="'+thumb(f.id,400)+'" loading="lazy" alt=""><span class="lk" style="display:none"></span>'
